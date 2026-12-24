@@ -1,7 +1,7 @@
 # Feature Specification: Tiffin daily tiffin ordering app
 
 Feature: 001-tiffin-app
-Status: Draft
+Status: Approved
 Date: 2026-12-24
 Author: Udhay Adithya
 Scope: Task 1 of the Propel Spark Android Developer Intern take-home
