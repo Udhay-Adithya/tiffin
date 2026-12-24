@@ -1,0 +1,86 @@
+<resources>
+    <string name="app_name">Tiffin</string>
+
+    <!-- Startup -->
+    <string name="startup_tagline">Home kitchens, near you.</string>
+    <string name="startup_loading">Setting the table...</string>
+
+    <!-- List -->
+    <string name="list_loading">Finding kitchens near you...</string>
+    <string name="list_empty">No kitchens are available right now.</string>
+    <string name="list_error">We couldn\'t load kitchens.</string>
+    <string name="retry">Retry</string>
+    <string name="kitchen_count">%1$d kitchens</string>
+    <string name="price_per_tiffin">%1$s / tiffin</string>
+    <string name="distance_away">%1$s km away</string>
+    <string name="diet_veg">Veg</string>
+    <string name="diet_non_veg">Non-veg</string>
+    <string name="rating_out_of_five">Rated %1$s out of 5</string>
+    <string name="view_kitchen">View %1$s</string>
+    <string name="debug_tools">Debug tools</string>
+    <string name="debug_scenarios">Load scenario</string>
+    <string name="debug_scenario_normal">Normal</string>
+    <string name="debug_scenario_slow">Slow (2 s)</string>
+    <string name="debug_scenario_empty">Empty</string>
+    <string name="debug_scenario_error">Error</string>
+    <string name="debug_reset_onboarding">Reset onboarding (debug)</string>
+
+    <!-- Detail -->
+    <string name="back">Back</string>
+    <string name="detail_loading">Opening kitchen...</string>
+    <string name="detail_rating_label">Rating</string>
+    <string name="detail_price_label">Per tiffin</string>
+    <string name="weekly_menu_title">This week\'s menu</string>
+    <string name="weekly_menu_subtitle">Monday to Sunday</string>
+    <string name="weekly_menu_locked_title">Weekly menu is locked</string>
+    <string name="weekly_menu_locked_body">The weekly menu is included with the Tiffin plan. Subscribe to see what\'s cooking every day.</string>
+    <string name="today">Today</string>
+    <string name="delivery_slot_title">Delivery slot</string>
+    <string name="delivery_slot_subtitle">Pick when your tiffin arrives.</string>
+    <string name="delivery_slot_locked">Choose a lunch or dinner delivery slot with the Tiffin plan.</string>
+    <string name="slot_lunch">Lunch</string>
+    <string name="slot_lunch_window">12:00 to 13:00</string>
+    <string name="slot_dinner">Dinner</string>
+    <string name="slot_dinner_window">19:00 to 20:00</string>
+    <string name="subscribe">Subscribe</string>
+    <string name="subscribe_supporting">₹1 today, then ₹249/month after 24 hours</string>
+    <string name="trial_active">₹1 trial active</string>
+    <string name="trial_starts_on">₹249/month starts on %1$s</string>
+    <string name="plan_active">Tiffin plan active</string>
+    <string name="plan_price">₹249/month</string>
+    <string name="detail_not_found">This kitchen is no longer available.</string>
+    <string name="back_to_kitchens">Back to kitchens</string>
+
+    <!-- Days -->
+    <string name="day_monday">Monday</string>
+    <string name="day_tuesday">Tuesday</string>
+    <string name="day_wednesday">Wednesday</string>
+    <string name="day_thursday">Thursday</string>
+    <string name="day_friday">Friday</string>
+    <string name="day_saturday">Saturday</string>
+    <string name="day_sunday">Sunday</string>
+
+    <!-- Paywall -->
+    <string name="close">Close</string>
+    <string name="paywall_eyebrow">TIFFIN PLAN</string>
+    <string name="paywall_title">Unlock Tiffin every day.</string>
+    <string name="paywall_subtitle">One small trial, then a month of home-cooked tiffins from kitchens you love.</string>
+    <string name="paywall_benefit_menu">Full weekly menu at every kitchen</string>
+    <string name="paywall_benefit_slot">Choose a lunch or dinner delivery slot</string>
+    <string name="paywall_benefit_cancel">Cancel anytime before the plan starts</string>
+    <string name="paywall_step_today_label">Today</string>
+    <string name="paywall_step_today_title">₹1</string>
+    <string name="paywall_step_today_caption">Charged now</string>
+    <string name="paywall_step_later_label">From %1$s</string>
+    <string name="paywall_step_later_title">₹249/month</string>
+    <string name="paywall_step_later_caption">Then every month until you cancel</string>
+    <string name="paywall_start_cta">Start my ₹1 trial</string>
+    <string name="paywall_processing">Starting your trial...</string>
+    <string name="paywall_not_now">Not now</string>
+    <string name="paywall_error">Could not start your trial. Nothing was charged. Try again.</string>
+    <string name="paywall_try_again">Try again</string>
+    <string name="paywall_success_title">You\'re in!</string>
+    <string name="paywall_success_body">₹1 charged now. Your ₹249/month plan starts on %1$s.</string>
+    <string name="paywall_continue">Continue</string>
+    <string name="paywall_success_badge">Trial started</string>
+</resources>
