@@ -18,41 +18,50 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.tiffin.app.R
 import com.tiffin.app.ui.components.TiffinBowlMark
+import com.tiffin.app.ui.theme.ChilliRed
+import com.tiffin.app.ui.theme.TiffinCream
+import com.tiffin.app.ui.theme.TiffinInk
+import com.tiffin.app.ui.theme.TiffinRedBright
 
 @Composable
 internal fun StartupGateScreen(modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
+            .background(TiffinInk)
             .systemBarsPadding(),
         contentAlignment = Alignment.Center,
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            TiffinBowlMark(size = 76.dp)
+            TiffinBowlMark(
+                size = 76.dp,
+                containerColor = ChilliRed,
+                contentColor = TiffinCream,
+            )
             Spacer(modifier = Modifier.height(18.dp))
             Text(
                 text = stringResource(R.string.app_name),
                 style = MaterialTheme.typography.displaySmall,
-                color = MaterialTheme.colorScheme.onBackground,
+                color = TiffinCream,
             )
             Spacer(modifier = Modifier.height(6.dp))
             Text(
                 text = stringResource(R.string.startup_tagline),
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.bodyMedium,
+                color = TiffinCream.copy(alpha = 0.78f),
             )
-            Spacer(modifier = Modifier.height(28.dp))
+            Spacer(modifier = Modifier.height(30.dp))
             CircularProgressIndicator(
-                modifier = Modifier.size(24.dp),
-                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(26.dp),
+                color = TiffinRedBright,
+                trackColor = TiffinCream.copy(alpha = 0.18f),
                 strokeWidth = 2.5.dp,
             )
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(12.dp))
             Text(
                 text = stringResource(R.string.startup_loading),
                 style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = TiffinCream.copy(alpha = 0.72f),
             )
         }
     }

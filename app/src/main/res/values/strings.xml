@@ -6,8 +6,9 @@
     <string name="startup_loading">Setting the table...</string>
 
     <!-- List -->
-    <string name="list_heading">Home kitchens, near you.</string>
-    <string name="list_subheading">Daily tiffin from neighbourhood kitchens, cooked with care.</string>
+    <string name="list_heading">Daily tiffin from\nkitchens nearby.</string>
+    <string name="list_subheading">Home-cooked meals from kitchens nearby.</string>
+    <string name="list_kitchens_heading">Kitchens near you</string>
     <string name="list_loading">Finding kitchens near you...</string>
     <string name="list_empty">No kitchens are available right now.</string>
     <string name="list_empty_hint">Fresh home kitchens are being added soon.</string>
@@ -33,6 +34,8 @@
     <string name="detail_loading">Opening kitchen...</string>
     <string name="detail_rating_label">Rating</string>
     <string name="detail_price_label">Per tiffin</string>
+    <string name="detail_distance_label">Distance</string>
+    <string name="distance_km">%1$s km</string>
     <string name="weekly_menu_title">This week\'s menu</string>
     <string name="weekly_menu_subtitle">Monday to Sunday</string>
     <string name="weekly_menu_locked_title">Weekly menu is locked</string>
@@ -71,9 +74,7 @@
 
     <!-- Paywall -->
     <string name="close">Close</string>
-    <string name="paywall_eyebrow">TIFFIN PLAN</string>
-    <string name="paywall_title">Unlock Tiffin every day.</string>
-    <string name="paywall_subtitle">One small trial, then a month of home-cooked tiffins from kitchens you love.</string>
+    <string name="paywall_title">Your first day\nfor just ₹1.</string>
     <string name="paywall_benefit_menu">Full weekly menu at every kitchen</string>
     <string name="paywall_benefit_slot">Choose a lunch or dinner delivery slot</string>
     <string name="paywall_benefit_cancel">Cancel anytime before the plan starts</string>
@@ -92,5 +93,4 @@
     <string name="paywall_success_title">You\'re in!</string>
     <string name="paywall_success_body">₹1 charged now. Your ₹249/month plan starts on %1$s.</string>
     <string name="paywall_continue">Continue</string>
-    <string name="paywall_success_badge">Trial started</string>
 </resources>

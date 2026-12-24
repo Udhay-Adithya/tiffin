@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -33,35 +32,31 @@ internal fun DietBadge(
     val isVeg = diet == DietType.VEG
     val label = stringResource(if (isVeg) R.string.diet_veg else R.string.diet_non_veg)
     val contentColor = if (isVeg) accents.veg else accents.nonVeg
-    val containerColor = if (isVeg) accents.vegContainer else accents.nonVegContainer
 
-    Surface(
-        modifier = modifier.clearAndSetSemantics { contentDescription = label },
-        shape = RoundedCornerShape(8.dp),
-        color = containerColor,
+    Row(
+        modifier = modifier
+            .border(width = 1.25.dp, color = contentColor, shape = RoundedCornerShape(6.dp))
+            .padding(horizontal = 7.dp, vertical = 3.dp)
+            .clearAndSetSemantics { contentDescription = label },
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Row(
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
+        Box(
+            modifier = Modifier
+                .size(11.dp)
+                .border(width = 1.4.dp, color = contentColor, shape = RoundedCornerShape(2.dp)),
+            contentAlignment = Alignment.Center,
         ) {
             Box(
                 modifier = Modifier
-                    .size(12.dp)
-                    .border(width = 1.5.dp, color = contentColor, shape = RoundedCornerShape(2.dp)),
-                contentAlignment = Alignment.Center,
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(6.dp)
-                        .background(color = contentColor, shape = CircleShape),
-                )
-            }
-            Spacer(modifier = Modifier.width(6.dp))
-            Text(
-                text = label,
-                style = MaterialTheme.typography.labelMedium,
-                color = contentColor,
+                    .size(5.dp)
+                    .background(color = contentColor, shape = CircleShape),
             )
         }
+        Spacer(modifier = Modifier.width(5.dp))
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelMedium,
+            color = contentColor,
+        )
     }
 }

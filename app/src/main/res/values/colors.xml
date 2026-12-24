@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="tiffin_background">#FFF8EF</color>
-    <color name="ic_launcher_background">#B8431F</color>
+    <color name="tiffin_background">#F7F4F0</color>
+    <color name="ic_launcher_background">#CE2B1F</color>
 </resources>

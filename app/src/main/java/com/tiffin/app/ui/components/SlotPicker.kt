@@ -2,6 +2,7 @@ package com.tiffin.app.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -14,6 +15,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -33,19 +35,21 @@ internal fun SlotPicker(
     onSlotSelected: (DeliverySlot) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Column(
+    Row(
         modifier = modifier
             .fillMaxWidth()
             .selectableGroup(),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         SlotOption(
+            modifier = Modifier.weight(1f),
             label = stringResource(R.string.slot_lunch),
             window = stringResource(R.string.slot_lunch_window),
             selected = selectedSlot == DeliverySlot.LUNCH,
             onClick = { onSlotSelected(DeliverySlot.LUNCH) },
         )
-        Spacer(modifier = Modifier.height(10.dp))
         SlotOption(
+            modifier = Modifier.weight(1f),
             label = stringResource(R.string.slot_dinner),
             window = stringResource(R.string.slot_dinner_window),
             selected = selectedSlot == DeliverySlot.DINNER,
@@ -60,11 +64,11 @@ private fun SlotOption(
     window: String,
     selected: Boolean,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
-    val shape = MaterialTheme.shapes.medium
+    val shape = RoundedCornerShape(18.dp)
     Surface(
-        modifier = Modifier
-            .fillMaxWidth()
+        modifier = modifier
             .clip(shape)
             .selectable(
                 selected = selected,
@@ -73,60 +77,66 @@ private fun SlotOption(
             ),
         shape = shape,
         color = if (selected) {
-            MaterialTheme.colorScheme.primaryContainer
+            MaterialTheme.colorScheme.inverseSurface
         } else {
-            MaterialTheme.colorScheme.surfaceContainerLow
+            MaterialTheme.colorScheme.surface
+        },
+        contentColor = if (selected) {
+            MaterialTheme.colorScheme.inverseOnSurface
+        } else {
+            MaterialTheme.colorScheme.onSurface
         },
         border = BorderStroke(
-            width = if (selected) 1.5.dp else 1.dp,
-            color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
+            width = 1.dp,
+            color = if (selected) {
+                MaterialTheme.colorScheme.inverseSurface
+            } else {
+                MaterialTheme.colorScheme.outlineVariant
+            },
         ),
     ) {
-        Row(
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
+        Column(modifier = Modifier.padding(14.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     text = label,
                     style = MaterialTheme.typography.titleMedium,
-                    color = if (selected) {
-                        MaterialTheme.colorScheme.onPrimaryContainer
-                    } else {
-                        MaterialTheme.colorScheme.onSurface
-                    },
                 )
-                Text(
-                    text = window,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = if (selected) {
-                        MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f)
-                    } else {
-                        MaterialTheme.colorScheme.onSurfaceVariant
-                    },
-                )
+                Spacer(modifier = Modifier.weight(1f))
+                RadioMark(selected = selected)
             }
-            Spacer(modifier = Modifier.width(12.dp))
-            RadioMark(selected = selected)
+            Spacer(modifier = Modifier.height(6.dp))
+            Text(
+                text = window,
+                style = MaterialTheme.typography.bodySmall,
+                color = if (selected) {
+                    MaterialTheme.colorScheme.inverseOnSurface.copy(alpha = 0.82f)
+                } else {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                },
+            )
         }
     }
 }
 
 @Composable
 private fun RadioMark(selected: Boolean) {
-    val accent = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
+    val outerColor = if (selected) {
+        MaterialTheme.colorScheme.inversePrimary
+    } else {
+        MaterialTheme.colorScheme.outline
+    }
     Box(
         modifier = Modifier
-            .size(22.dp)
-            .border(width = 2.dp, color = accent, shape = CircleShape),
+            .size(20.dp)
+            .border(width = 1.8.dp, color = outerColor, shape = CircleShape),
         contentAlignment = Alignment.Center,
     ) {
         if (selected) {
             Box(
                 modifier = Modifier
-                    .size(10.dp)
+                    .size(9.dp)
                     .clip(CircleShape)
-                    .border(width = 5.dp, color = MaterialTheme.colorScheme.primary, shape = CircleShape),
+                    .border(width = 4.5.dp, color = outerColor, shape = CircleShape),
             )
         }
     }

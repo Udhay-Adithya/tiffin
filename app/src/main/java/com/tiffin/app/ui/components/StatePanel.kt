@@ -1,11 +1,15 @@
 package com.tiffin.app.ui.components
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -13,15 +17,17 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.tiffin.app.domain.model.Weekday
 import com.tiffin.app.R
+import com.tiffin.app.domain.model.Weekday
 
 @Composable
 internal fun StatePanel(
@@ -52,7 +58,7 @@ internal fun StatePanel(
         Spacer(modifier = Modifier.height(8.dp))
         Text(
             text = message,
-            style = MaterialTheme.typography.bodyLarge,
+            style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
         )
@@ -60,9 +66,13 @@ internal fun StatePanel(
             Spacer(modifier = Modifier.height(22.dp))
             Button(
                 onClick = onAction,
-                shape = MaterialTheme.shapes.medium,
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier.heightIn(min = 50.dp),
             ) {
-                Text(text = actionLabel)
+                Text(
+                    text = actionLabel,
+                    style = MaterialTheme.typography.labelLarge,
+                )
             }
         }
     }
@@ -72,21 +82,22 @@ internal fun StatePanel(
 internal fun AccentIconBadge(
     icon: ImageVector,
     modifier: Modifier = Modifier,
-    tint: androidx.compose.ui.graphics.Color = MaterialTheme.colorScheme.primary,
-    containerColor: androidx.compose.ui.graphics.Color = MaterialTheme.colorScheme.primaryContainer,
+    tint: Color = MaterialTheme.colorScheme.primary,
+    containerColor: Color = MaterialTheme.colorScheme.primaryContainer,
+    size: Dp = 56.dp,
+    shape: Shape = RoundedCornerShape(18.dp),
 ) {
-    androidx.compose.foundation.layout.Box(
-        modifier = modifier.size(64.dp),
+    Box(
+        modifier = modifier
+            .size(size)
+            .background(color = containerColor, shape = shape),
         contentAlignment = Alignment.Center,
     ) {
-        androidx.compose.foundation.Canvas(modifier = Modifier.size(64.dp)) {
-            drawCircle(color = containerColor)
-        }
         Icon(
             imageVector = icon,
             contentDescription = null,
             tint = tint,
-            modifier = Modifier.size(28.dp),
+            modifier = Modifier.size(size * 0.46f),
         )
     }
 }
@@ -104,7 +115,7 @@ internal fun SectionHeading(
             color = MaterialTheme.colorScheme.onBackground,
         )
         if (subtitle != null) {
-            Spacer(modifier = Modifier.height(2.dp))
+            Spacer(modifier = Modifier.height(3.dp))
             Text(
                 text = subtitle,
                 style = MaterialTheme.typography.bodyMedium,

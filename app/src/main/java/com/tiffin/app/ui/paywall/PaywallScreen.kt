@@ -6,7 +6,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -19,7 +18,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -28,6 +26,7 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -41,13 +40,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.tiffin.app.R
 import com.tiffin.app.ui.components.AccentIconBadge
-import com.tiffin.app.ui.components.TiffinBowlMark
+import com.tiffin.app.ui.components.TiffinDabbaIllustration
+import com.tiffin.app.ui.theme.TiffinCream
+import com.tiffin.app.ui.theme.TiffinInk
+import com.tiffin.app.ui.theme.TiffinRedBright
+import com.tiffin.app.ui.theme.TiffinSaffron
 
 @Composable
 internal fun PaywallScreen(
@@ -72,45 +75,33 @@ internal fun PaywallScreen(
         }
     }
 
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-            .statusBarsPadding(),
-    ) {
-        val showClose = state is PaywallUiState.Idle ||
-            state is PaywallUiState.Error ||
-            state is PaywallUiState.Success
-        PaywallTopBar(showClose = showClose, onClose = onClose)
-
-        when (state) {
-            PaywallUiState.Checking, PaywallUiState.AlreadyEntitled -> {
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxWidth(),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    if (state is PaywallUiState.Checking) {
-                        CircularProgressIndicator(
-                            color = MaterialTheme.colorScheme.primary,
-                            trackColor = MaterialTheme.colorScheme.primaryContainer,
-                            strokeWidth = 3.dp,
-                        )
-                    }
+    when (state) {
+        PaywallUiState.Checking, PaywallUiState.AlreadyEntitled -> {
+            Box(
+                modifier = modifier
+                    .fillMaxSize()
+                    .background(TiffinInk)
+                    .statusBarsPadding()
+                    .navigationBarsPadding(),
+                contentAlignment = Alignment.Center,
+            ) {
+                if (state is PaywallUiState.Checking) {
+                    CircularProgressIndicator(
+                        color = TiffinCream,
+                        trackColor = TiffinCream.copy(alpha = 0.22f),
+                        strokeWidth = 3.dp,
+                    )
                 }
             }
+        }
 
-            is PaywallUiState.Idle -> {
-                PaywallScrollContent {
-                    PaywallHero()
-                    Spacer(modifier = Modifier.height(22.dp))
-                    PaywallBenefits()
-                    Spacer(modifier = Modifier.height(20.dp))
-                    PaywallPriceCard(offer = state.offer)
-                    Spacer(modifier = Modifier.height(14.dp))
-                    PaywallDisclosure(disclosure = state.offer.disclosure)
-                }
+        is PaywallUiState.Idle -> PaywallPoster(
+            modifier = modifier,
+            showClose = true,
+            onClose = onClose,
+            hero = { OfferHero() },
+            sheet = { OfferBody(offer = state.offer) },
+            bottomBar = {
                 PaywallBottomBar(
                     primaryLabel = stringResource(R.string.paywall_start_cta),
                     onPrimary = onStartTrial,
@@ -118,41 +109,47 @@ internal fun PaywallScreen(
                     secondaryLabel = stringResource(R.string.paywall_not_now),
                     onSecondary = onClose,
                 )
-            }
+            },
+        )
 
-            is PaywallUiState.Processing -> {
-                PaywallScrollContent {
-                    PaywallHero()
-                    Spacer(modifier = Modifier.height(22.dp))
-                    PaywallBenefits()
-                    Spacer(modifier = Modifier.height(20.dp))
-                    PaywallPriceCard(offer = state.offer)
-                    Spacer(modifier = Modifier.height(14.dp))
-                    PaywallDisclosure(disclosure = state.offer.disclosure)
-                }
+        is PaywallUiState.Processing -> PaywallPoster(
+            modifier = modifier,
+            showClose = false,
+            onClose = onClose,
+            hero = { OfferHero() },
+            sheet = { OfferBody(offer = state.offer) },
+            bottomBar = {
                 PaywallBottomBar(
                     primaryLabel = stringResource(R.string.paywall_processing),
                     onPrimary = {},
                     primaryEnabled = false,
                     loading = true,
                 )
-            }
+            },
+        )
 
-            is PaywallUiState.Success -> {
-                PaywallScrollContent {
-                    PaywallSuccessContent(bindingNamedDate = state.bindingNamedDate)
-                }
+        is PaywallUiState.Success -> PaywallPoster(
+            modifier = modifier,
+            showClose = true,
+            onClose = onClose,
+            hero = { SuccessHero() },
+            sheet = { SuccessBody(bindingNamedDate = state.bindingNamedDate) },
+            bottomBar = {
                 PaywallBottomBar(
                     primaryLabel = stringResource(R.string.paywall_continue),
                     onPrimary = onClose,
                     primaryEnabled = true,
                 )
-            }
+            },
+        )
 
-            PaywallUiState.Error -> {
-                PaywallScrollContent {
-                    PaywallErrorContent()
-                }
+        PaywallUiState.Error -> PaywallPoster(
+            modifier = modifier,
+            showClose = true,
+            onClose = onClose,
+            hero = { ErrorHero() },
+            sheet = { ErrorBody() },
+            bottomBar = {
                 PaywallBottomBar(
                     primaryLabel = stringResource(R.string.paywall_try_again),
                     onPrimary = onRetry,
@@ -160,80 +157,150 @@ internal fun PaywallScreen(
                     secondaryLabel = stringResource(R.string.paywall_not_now),
                     onSecondary = onClose,
                 )
-            }
-        }
+            },
+        )
     }
 }
 
 @Composable
-private fun PaywallTopBar(
+private fun PaywallPoster(
     showClose: Boolean,
     onClose: () -> Unit,
+    hero: @Composable () -> Unit,
+    sheet: @Composable () -> Unit,
+    bottomBar: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 12.dp, vertical = 8.dp)
-            .height(48.dp),
-        contentAlignment = Alignment.CenterStart,
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .background(TiffinInk),
     ) {
-        if (showClose) {
-            IconButton(onClick = onClose) {
-                Icon(
-                    imageVector = Icons.Default.Close,
-                    contentDescription = stringResource(R.string.close),
-                    tint = MaterialTheme.colorScheme.onBackground,
-                )
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .statusBarsPadding()
+                .padding(horizontal = 12.dp, vertical = 4.dp)
+                .height(48.dp),
+            contentAlignment = Alignment.CenterStart,
+        ) {
+            if (showClose) {
+                IconButton(onClick = onClose) {
+                    Icon(
+                        imageVector = Icons.Default.Close,
+                        contentDescription = stringResource(R.string.close),
+                        tint = TiffinCream,
+                    )
+                }
             }
+        }
+
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 24.dp),
+        ) {
+            hero()
+            Spacer(modifier = Modifier.height(26.dp))
+        }
+
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f)
+                .clip(RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp))
+                .background(MaterialTheme.colorScheme.background),
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = 24.dp)
+                    .padding(top = 22.dp, bottom = 24.dp),
+            ) {
+                sheet()
+            }
+        }
+
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            color = MaterialTheme.colorScheme.background,
+            contentColor = MaterialTheme.colorScheme.onBackground,
+        ) {
+            bottomBar()
         }
     }
 }
 
 @Composable
-private fun ColumnScope.PaywallScrollContent(content: @Composable () -> Unit) {
-    Column(
-        modifier = Modifier
-            .weight(1f)
-            .fillMaxWidth()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 24.dp),
-    ) {
-        content()
-        Spacer(modifier = Modifier.height(24.dp))
-    }
-}
-
-@Composable
-private fun PaywallHero() {
-    Column {
-        TiffinBowlMark(size = 56.dp)
-        Spacer(modifier = Modifier.height(16.dp))
-        Text(
-            text = stringResource(R.string.paywall_eyebrow),
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.primary,
-        )
-        Spacer(modifier = Modifier.height(6.dp))
+private fun OfferHero() {
+    Row(verticalAlignment = Alignment.CenterVertically) {
         Text(
             text = stringResource(R.string.paywall_title),
             style = MaterialTheme.typography.displaySmall,
-            color = MaterialTheme.colorScheme.onBackground,
+            color = TiffinCream,
+            modifier = Modifier.weight(1f),
         )
-        Spacer(modifier = Modifier.height(8.dp))
-        Text(
-            text = stringResource(R.string.paywall_subtitle),
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        Spacer(modifier = Modifier.width(12.dp))
+        TiffinDabbaIllustration(
+            modifier = Modifier.size(84.dp),
+            bodyColor = TiffinCream,
+            accentColor = TiffinSaffron,
+            steamColor = TiffinCream.copy(alpha = 0.70f),
         )
     }
 }
 
 @Composable
-private fun PaywallBenefits() {
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        BenefitRow(text = stringResource(R.string.paywall_benefit_menu))
-        BenefitRow(text = stringResource(R.string.paywall_benefit_slot))
-        BenefitRow(text = stringResource(R.string.paywall_benefit_cancel))
+private fun SuccessHero() {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        AccentIconBadge(
+            icon = Icons.Default.Check,
+            tint = TiffinInk,
+            containerColor = TiffinSaffron,
+            size = 64.dp,
+            shape = RoundedCornerShape(20.dp),
+        )
+        Spacer(modifier = Modifier.width(16.dp))
+        Text(
+            text = stringResource(R.string.paywall_success_title),
+            style = MaterialTheme.typography.displaySmall,
+            color = TiffinCream,
+        )
+    }
+}
+
+@Composable
+private fun ErrorHero() {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        AccentIconBadge(
+            icon = Icons.Default.Warning,
+            tint = TiffinInk,
+            containerColor = TiffinRedBright,
+            size = 60.dp,
+            shape = RoundedCornerShape(18.dp),
+        )
+        Spacer(modifier = Modifier.width(16.dp))
+        Text(
+            text = stringResource(R.string.paywall_error_title),
+            style = MaterialTheme.typography.headlineLarge,
+            color = TiffinCream,
+        )
+    }
+}
+
+@Composable
+private fun OfferBody(offer: PaywallUiState.Offer) {
+    Column {
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            BenefitRow(text = stringResource(R.string.paywall_benefit_menu))
+            BenefitRow(text = stringResource(R.string.paywall_benefit_slot))
+            BenefitRow(text = stringResource(R.string.paywall_benefit_cancel))
+        }
+        Spacer(modifier = Modifier.height(20.dp))
+        PriceBreakdown(offer = offer)
+        Spacer(modifier = Modifier.height(14.dp))
+        DisclosureBlock(disclosure = offer.disclosure)
     }
 }
 
@@ -244,15 +311,15 @@ private fun BenefitRow(text: String) {
             modifier = Modifier
                 .size(26.dp)
                 .background(
-                    color = MaterialTheme.colorScheme.secondaryContainer,
-                    shape = CircleShape,
+                    color = MaterialTheme.colorScheme.primary,
+                    shape = RoundedCornerShape(8.dp),
                 ),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
                 imageVector = Icons.Default.Check,
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                tint = MaterialTheme.colorScheme.onPrimary,
                 modifier = Modifier.size(16.dp),
             )
         }
@@ -260,21 +327,21 @@ private fun BenefitRow(text: String) {
         Text(
             text = text,
             style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurface,
+            color = MaterialTheme.colorScheme.onBackground,
         )
     }
 }
 
 @Composable
-private fun PaywallPriceCard(offer: PaywallUiState.Offer) {
+private fun PriceBreakdown(offer: PaywallUiState.Offer) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(24.dp),
+        shape = RoundedCornerShape(22.dp),
         color = MaterialTheme.colorScheme.surfaceContainerLow,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.65f)),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
         Column(modifier = Modifier.padding(18.dp)) {
-            PriceStep(
+            PriceRow(
                 label = stringResource(R.string.paywall_step_today_label),
                 amount = stringResource(R.string.paywall_step_today_title),
                 caption = stringResource(R.string.paywall_step_today_caption),
@@ -282,9 +349,9 @@ private fun PaywallPriceCard(offer: PaywallUiState.Offer) {
             )
             HorizontalDivider(
                 modifier = Modifier.padding(vertical = 14.dp),
-                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.65f),
+                color = MaterialTheme.colorScheme.outlineVariant,
             )
-            PriceStep(
+            PriceRow(
                 label = stringResource(R.string.paywall_step_later_label, offer.namedDate),
                 amount = stringResource(R.string.paywall_step_later_title),
                 caption = stringResource(R.string.paywall_step_later_caption),
@@ -295,7 +362,7 @@ private fun PaywallPriceCard(offer: PaywallUiState.Offer) {
 }
 
 @Composable
-private fun PriceStep(
+private fun PriceRow(
     label: String,
     amount: String,
     caption: String,
@@ -316,18 +383,19 @@ private fun PriceStep(
         Spacer(modifier = Modifier.height(2.dp))
         Text(
             text = caption,
-            style = MaterialTheme.typography.bodyMedium,
+            style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
 }
 
 @Composable
-private fun PaywallDisclosure(disclosure: String) {
+private fun DisclosureBlock(disclosure: String) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        shape = RoundedCornerShape(22.dp),
+        color = MaterialTheme.colorScheme.inverseSurface,
+        contentColor = MaterialTheme.colorScheme.inverseOnSurface,
     ) {
         Row(
             modifier = Modifier.padding(16.dp),
@@ -336,7 +404,7 @@ private fun PaywallDisclosure(disclosure: String) {
             Icon(
                 imageVector = Icons.Default.Info,
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
+                tint = MaterialTheme.colorScheme.inversePrimary,
                 modifier = Modifier
                     .padding(top = 2.dp)
                     .size(20.dp),
@@ -345,7 +413,7 @@ private fun PaywallDisclosure(disclosure: String) {
             Text(
                 text = disclosure,
                 style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurface,
+                color = MaterialTheme.colorScheme.inverseOnSurface,
                 modifier = Modifier
                     .weight(1f)
                     .testTag("paywall_disclosure"),
@@ -355,74 +423,39 @@ private fun PaywallDisclosure(disclosure: String) {
 }
 
 @Composable
-private fun PaywallSuccessContent(bindingNamedDate: String) {
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(top = 20.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
+private fun SuccessBody(bindingNamedDate: String) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(24.dp),
+        color = MaterialTheme.colorScheme.secondaryContainer,
+        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
     ) {
-        AccentIconBadge(
-            icon = Icons.Default.Check,
-            tint = MaterialTheme.colorScheme.onSecondaryContainer,
-            containerColor = MaterialTheme.colorScheme.secondaryContainer,
-        )
-        Spacer(modifier = Modifier.height(18.dp))
         Text(
-            text = stringResource(R.string.paywall_success_badge),
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.secondary,
+            text = stringResource(R.string.paywall_success_body, bindingNamedDate),
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSecondaryContainer,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(20.dp),
         )
-        Spacer(modifier = Modifier.height(6.dp))
-        Text(
-            text = stringResource(R.string.paywall_success_title),
-            style = MaterialTheme.typography.displaySmall,
-            color = MaterialTheme.colorScheme.onBackground,
-            textAlign = TextAlign.Center,
-        )
-        Spacer(modifier = Modifier.height(14.dp))
-        Surface(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(22.dp),
-            color = MaterialTheme.colorScheme.secondaryContainer,
-        ) {
-            Text(
-                text = stringResource(R.string.paywall_success_body, bindingNamedDate),
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSecondaryContainer,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.padding(18.dp),
-            )
-        }
     }
 }
 
 @Composable
-private fun PaywallErrorContent() {
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(top = 28.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
+private fun ErrorBody() {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(22.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
-        AccentIconBadge(
-            icon = Icons.Default.Warning,
-            tint = MaterialTheme.colorScheme.onErrorContainer,
-            containerColor = MaterialTheme.colorScheme.errorContainer,
-        )
-        Spacer(modifier = Modifier.height(18.dp))
-        Text(
-            text = stringResource(R.string.paywall_error_title),
-            style = MaterialTheme.typography.headlineSmall,
-            color = MaterialTheme.colorScheme.onBackground,
-            textAlign = TextAlign.Center,
-        )
-        Spacer(modifier = Modifier.height(8.dp))
         Text(
             text = stringResource(R.string.paywall_error),
             style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(18.dp),
         )
     }
 }
@@ -436,51 +469,51 @@ private fun PaywallBottomBar(
     secondaryLabel: String? = null,
     onSecondary: (() -> Unit)? = null,
 ) {
-    Surface(
-        modifier = Modifier.fillMaxWidth(),
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .navigationBarsPadding()
+            .padding(horizontal = 24.dp, vertical = 12.dp),
     ) {
-        Column(
+        Button(
+            onClick = onPrimary,
+            enabled = primaryEnabled,
             modifier = Modifier
                 .fillMaxWidth()
-                .navigationBarsPadding(),
+                .heightIn(min = 54.dp),
+            shape = RoundedCornerShape(14.dp),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary,
+                disabledContainerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            ),
         ) {
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
-            Column(modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp)) {
-                Button(
-                    onClick = onPrimary,
-                    enabled = primaryEnabled,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 54.dp),
-                    shape = RoundedCornerShape(16.dp),
-                ) {
-                    if (loading) {
-                        CircularProgressIndicator(
-                            modifier = Modifier.size(20.dp),
-                            color = LocalContentColor.current,
-                            strokeWidth = 2.dp,
-                        )
-                        Spacer(modifier = Modifier.width(10.dp))
-                    }
-                    Text(
-                        text = primaryLabel,
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                }
-                if (secondaryLabel != null && onSecondary != null) {
-                    Spacer(modifier = Modifier.height(4.dp))
-                    TextButton(
-                        onClick = onSecondary,
-                        enabled = primaryEnabled,
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        Text(
-                            text = secondaryLabel,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
+            if (loading) {
+                CircularProgressIndicator(
+                    modifier = Modifier.size(20.dp),
+                    color = LocalContentColor.current,
+                    strokeWidth = 2.2.dp,
+                )
+                Spacer(modifier = Modifier.width(10.dp))
+            }
+            Text(
+                text = primaryLabel,
+                style = MaterialTheme.typography.titleMedium,
+            )
+        }
+        if (secondaryLabel != null && onSecondary != null) {
+            Spacer(modifier = Modifier.height(4.dp))
+            TextButton(
+                onClick = onSecondary,
+                enabled = primaryEnabled,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(
+                    text = secondaryLabel,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
         }
     }

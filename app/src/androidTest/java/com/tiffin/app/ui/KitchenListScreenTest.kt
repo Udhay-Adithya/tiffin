@@ -71,7 +71,7 @@ class KitchenListScreenTest {
         }
 
         composeRule.onNodeWithText("Madras Tiffin Room").assertIsDisplayed()
-        composeRule.onNodeWithText("South Indian").assertIsDisplayed()
+        composeRule.onNodeWithText("South Indian · Indiranagar").assertIsDisplayed()
         composeRule.onNodeWithText("₹95 / tiffin").assertIsDisplayed()
         composeRule.onNodeWithText("Veg").assertIsDisplayed()
         composeRule.onNodeWithText("4.8").assertIsDisplayed()

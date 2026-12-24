@@ -12,23 +12,24 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -41,8 +42,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -54,11 +54,14 @@ import com.tiffin.app.domain.model.Kitchen
 import com.tiffin.app.domain.policy.KitchenFormatting
 import com.tiffin.app.ui.components.AccentIconBadge
 import com.tiffin.app.ui.components.DietBadge
-import com.tiffin.app.ui.components.MenuDayCard
+import com.tiffin.app.ui.components.KitchenArtwork
 import com.tiffin.app.ui.components.SectionHeading
 import com.tiffin.app.ui.components.SlotPicker
 import com.tiffin.app.ui.components.StatePanel
+import com.tiffin.app.ui.components.WeeklyMenu
 import com.tiffin.app.ui.theme.LocalTiffinAccents
+import com.tiffin.app.ui.theme.TiffinCream
+import com.tiffin.app.ui.theme.TiffinInk
 
 @Composable
 internal fun KitchenDetailScreen(
@@ -73,19 +76,26 @@ internal fun KitchenDetailScreen(
         subscribeLocked = false
     }
 
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-            .statusBarsPadding(),
-    ) {
-        when (state) {
-            KitchenDetailUiState.Loading -> {
+    when (state) {
+        KitchenDetailUiState.Loading -> {
+            Column(
+                modifier = modifier
+                    .fillMaxSize()
+                    .background(MaterialTheme.colorScheme.background)
+                    .statusBarsPadding(),
+            ) {
                 DetailTopBar(onBack = onBack)
                 DetailLoading(modifier = Modifier.weight(1f))
             }
+        }
 
-            KitchenDetailUiState.Error -> {
+        KitchenDetailUiState.Error -> {
+            Column(
+                modifier = modifier
+                    .fillMaxSize()
+                    .background(MaterialTheme.colorScheme.background)
+                    .statusBarsPadding(),
+            ) {
                 DetailTopBar(onBack = onBack)
                 Box(
                     modifier = Modifier
@@ -104,29 +114,49 @@ internal fun KitchenDetailScreen(
                                 icon = Icons.Default.Warning,
                                 tint = MaterialTheme.colorScheme.onErrorContainer,
                                 containerColor = MaterialTheme.colorScheme.errorContainer,
+                                size = 80.dp,
+                                shape = RoundedCornerShape(24.dp),
                             )
                         },
                     )
                 }
             }
+        }
 
-            is KitchenDetailUiState.Content -> {
-                DetailTopBar(onBack = onBack)
+        is KitchenDetailUiState.Content -> {
+            Column(
+                modifier = modifier
+                    .fillMaxSize()
+                    .background(MaterialTheme.colorScheme.background),
+            ) {
                 Column(
                     modifier = Modifier
                         .weight(1f)
-                        .verticalScroll(rememberScrollState())
-                        .padding(horizontal = 20.dp),
+                        .verticalScroll(rememberScrollState()),
                 ) {
-                    DetailContent(
-                        state = state,
-                        onSelectSlot = onSelectSlot,
+                    DetailHero(
+                        kitchen = state.kitchen,
+                        onBack = onBack,
                     )
-                    Spacer(
+                    Column(
                         modifier = Modifier
-                            .navigationBarsPadding()
-                            .height(24.dp),
-                    )
+                            .fillMaxWidth()
+                            .offset(y = (-26).dp)
+                            .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
+                            .background(MaterialTheme.colorScheme.background)
+                            .padding(horizontal = 20.dp),
+                    ) {
+                        Spacer(modifier = Modifier.height(22.dp))
+                        DetailContent(
+                            state = state,
+                            onSelectSlot = onSelectSlot,
+                        )
+                        Spacer(
+                            modifier = Modifier
+                                .navigationBarsPadding()
+                                .height(24.dp),
+                        )
+                    }
                 }
                 if (!state.entitlement.isEntitled) {
                     SubscribeBar(
@@ -174,14 +204,54 @@ private fun DetailLoading(modifier: Modifier = Modifier) {
             CircularProgressIndicator(
                 color = MaterialTheme.colorScheme.primary,
                 trackColor = MaterialTheme.colorScheme.primaryContainer,
-                strokeWidth = 3.dp,
+                strokeWidth = 3.5.dp,
             )
             Spacer(modifier = Modifier.height(16.dp))
             Text(
                 text = stringResource(R.string.detail_loading),
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onBackground,
             )
+        }
+    }
+}
+
+@Composable
+private fun DetailHero(
+    kitchen: Kitchen,
+    onBack: () -> Unit,
+) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(218.dp),
+    ) {
+        KitchenArtwork(
+            kitchenId = kitchen.id,
+            modifier = Modifier.matchParentSize(),
+        )
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .statusBarsPadding()
+                .padding(start = 12.dp, top = 8.dp),
+        ) {
+            Surface(
+                onClick = onBack,
+                modifier = Modifier.size(48.dp),
+                shape = CircleShape,
+                color = TiffinInk,
+                contentColor = TiffinCream,
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        contentDescription = stringResource(R.string.back),
+                        tint = TiffinCream,
+                        modifier = Modifier.size(22.dp),
+                    )
+                }
+            }
         }
     }
 }
@@ -193,19 +263,11 @@ private fun DetailContent(
 ) {
     val kitchen = state.kitchen
     val entitled = state.entitlement.isEntitled
-
-    Spacer(modifier = Modifier.height(4.dp))
+    val accents = LocalTiffinAccents.current
 
     Row(verticalAlignment = Alignment.CenterVertically) {
         DietBadge(diet = kitchen.diet)
         Spacer(modifier = Modifier.width(10.dp))
-        Icon(
-            imageVector = Icons.Default.LocationOn,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.size(16.dp),
-        )
-        Spacer(modifier = Modifier.width(4.dp))
         Text(
             text = "${kitchen.area} · " + stringResource(
                 R.string.distance_away,
@@ -213,6 +275,7 @@ private fun DetailContent(
             ),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.weight(1f),
         )
     }
 
@@ -232,34 +295,75 @@ private fun DetailContent(
     Spacer(modifier = Modifier.height(10.dp))
     Text(
         text = kitchen.description,
-        style = MaterialTheme.typography.bodyLarge,
+        style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
 
     Spacer(modifier = Modifier.height(18.dp))
 
-    Row(
+    Surface(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        shape = RoundedCornerShape(20.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
-        StatCard(
-            label = stringResource(R.string.detail_rating_label),
-            value = KitchenFormatting.formatOneDecimal(kitchen.rating),
-            modifier = Modifier.weight(1f),
-            leadingIcon = Icons.Default.Star,
-            iconTint = LocalTiffinAccents.current.star,
-        )
-        StatCard(
-            label = stringResource(R.string.detail_price_label),
-            value = stringResource(
-                R.string.price_per_tiffin,
-                KitchenFormatting.formatRupees(kitchen.pricePerTiffin),
-            ),
-            modifier = Modifier.weight(1f),
-        )
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Metric(
+                label = stringResource(R.string.detail_rating_label),
+                modifier = Modifier.weight(1f),
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        imageVector = Icons.Default.Star,
+                        contentDescription = null,
+                        tint = accents.star,
+                        modifier = Modifier.size(16.dp),
+                    )
+                    Spacer(modifier = Modifier.width(3.dp))
+                    Text(
+                        text = KitchenFormatting.formatOneDecimal(kitchen.rating),
+                        style = MaterialTheme.typography.titleSmall,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                }
+            }
+            MetricDivider()
+            Metric(
+                label = stringResource(R.string.detail_price_label),
+                modifier = Modifier.weight(1f),
+            ) {
+                Text(
+                    text = stringResource(
+                        R.string.price_per_tiffin,
+                        KitchenFormatting.formatRupees(kitchen.pricePerTiffin),
+                    ),
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+            }
+            MetricDivider()
+            Metric(
+                label = stringResource(R.string.detail_distance_label),
+                modifier = Modifier.weight(1f),
+            ) {
+                Text(
+                    text = stringResource(
+                        R.string.distance_km,
+                        KitchenFormatting.formatOneDecimal(kitchen.distanceKm),
+                    ),
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+            }
+        }
     }
 
-    when (val entitlement = state.entitlement) {
+    when (state.entitlement) {
         is Entitlement.Trial -> {
             Spacer(modifier = Modifier.height(14.dp))
             PlanStatusCard(
@@ -289,16 +393,12 @@ private fun DetailContent(
     )
     Spacer(modifier = Modifier.height(12.dp))
     if (entitled) {
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            kitchen.weeklyMenu.forEach { menuDay ->
-                MenuDayCard(
-                    menuDay = menuDay,
-                    isToday = menuDay.day == state.today,
-                )
-            }
-        }
+        WeeklyMenu(
+            menu = kitchen.weeklyMenu,
+            today = state.today,
+        )
     } else {
-        LockedWeeklyMenuCard()
+        LockedWeeklyMenuPanel()
     }
 
     Spacer(modifier = Modifier.height(26.dp))
@@ -313,49 +413,51 @@ private fun DetailContent(
             onSlotSelected = onSelectSlot,
         )
     } else {
-        LockedSlotCard()
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(
+                imageVector = Icons.Default.Lock,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(18.dp),
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            Text(
+                text = stringResource(R.string.delivery_slot_locked),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.weight(1f),
+            )
+        }
     }
 }
 
 @Composable
-private fun StatCard(
+private fun Metric(
     label: String,
-    value: String,
     modifier: Modifier = Modifier,
-    leadingIcon: ImageVector? = null,
-    iconTint: Color = Color.Unspecified,
+    value: @Composable () -> Unit,
 ) {
-    Surface(
-        modifier = modifier,
-        shape = RoundedCornerShape(18.dp),
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.65f)),
+    Column(
+        modifier = modifier.padding(horizontal = 12.dp),
     ) {
-        Column(modifier = Modifier.padding(14.dp)) {
-            Text(
-                text = label,
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Spacer(modifier = Modifier.height(6.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                if (leadingIcon != null) {
-                    Icon(
-                        imageVector = leadingIcon,
-                        contentDescription = null,
-                        tint = iconTint,
-                        modifier = Modifier.size(18.dp),
-                    )
-                    Spacer(modifier = Modifier.width(4.dp))
-                }
-                Text(
-                    text = value,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurface,
-                )
-            }
-        }
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Spacer(modifier = Modifier.height(4.dp))
+        value()
     }
+}
+
+@Composable
+private fun MetricDivider() {
+    Box(
+        modifier = Modifier
+            .width(1.dp)
+            .height(36.dp)
+            .background(MaterialTheme.colorScheme.outlineVariant),
+    )
 }
 
 @Composable
@@ -365,41 +467,33 @@ private fun PlanStatusCard(
 ) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
-        color = MaterialTheme.colorScheme.secondaryContainer,
+        shape = RoundedCornerShape(22.dp),
+        color = MaterialTheme.colorScheme.inverseSurface,
+        contentColor = MaterialTheme.colorScheme.inverseOnSurface,
     ) {
         Row(
             modifier = Modifier.padding(16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Box(
-                modifier = Modifier
-                    .size(40.dp)
-                    .background(
-                        color = MaterialTheme.colorScheme.secondary,
-                        shape = RoundedCornerShape(999.dp),
-                    ),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Check,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSecondary,
-                    modifier = Modifier.size(22.dp),
-                )
-            }
+            AccentIconBadge(
+                icon = Icons.Default.Check,
+                tint = MaterialTheme.colorScheme.onPrimary,
+                containerColor = MaterialTheme.colorScheme.primary,
+                size = 44.dp,
+                shape = RoundedCornerShape(14.dp),
+            )
             Spacer(modifier = Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = title,
                     style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSecondaryContainer,
+                    color = MaterialTheme.colorScheme.inverseOnSurface,
                 )
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
                     text = body,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.86f),
+                    color = MaterialTheme.colorScheme.inverseOnSurface.copy(alpha = 0.82f),
                 )
             }
         }
@@ -407,64 +501,32 @@ private fun PlanStatusCard(
 }
 
 @Composable
-private fun LockedWeeklyMenuCard() {
+private fun LockedWeeklyMenuPanel() {
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(24.dp),
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.65f)),
+        color = MaterialTheme.colorScheme.inverseSurface,
+        contentColor = MaterialTheme.colorScheme.inverseOnSurface,
     ) {
-        Row(
-            modifier = Modifier.padding(18.dp),
-            verticalAlignment = Alignment.Top,
-        ) {
+        Column(modifier = Modifier.padding(20.dp)) {
             AccentIconBadge(
                 icon = Icons.Default.Lock,
-                tint = MaterialTheme.colorScheme.primary,
-                containerColor = MaterialTheme.colorScheme.primaryContainer,
+                tint = MaterialTheme.colorScheme.onPrimary,
+                containerColor = MaterialTheme.colorScheme.primary,
+                size = 48.dp,
+                shape = RoundedCornerShape(14.dp),
             )
-            Spacer(modifier = Modifier.width(14.dp))
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(R.string.weekly_menu_locked_title),
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurface,
-                )
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    text = stringResource(R.string.weekly_menu_locked_body),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun LockedSlotCard() {
-    Surface(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.65f)),
-    ) {
-        Row(
-            modifier = Modifier.padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Icon(
-                imageVector = Icons.Default.Lock,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.size(20.dp),
-            )
-            Spacer(modifier = Modifier.width(10.dp))
+            Spacer(modifier = Modifier.height(14.dp))
             Text(
-                text = stringResource(R.string.delivery_slot_locked),
+                text = stringResource(R.string.weekly_menu_locked_title),
+                style = MaterialTheme.typography.titleLarge,
+                color = MaterialTheme.colorScheme.inverseOnSurface,
+            )
+            Spacer(modifier = Modifier.height(6.dp))
+            Text(
+                text = stringResource(R.string.weekly_menu_locked_body),
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.weight(1f),
+                color = MaterialTheme.colorScheme.inverseOnSurface.copy(alpha = 0.82f),
             )
         }
     }
@@ -477,34 +539,37 @@ private fun SubscribeBar(
 ) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        color = MaterialTheme.colorScheme.inverseSurface,
+        contentColor = MaterialTheme.colorScheme.inverseOnSurface,
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .navigationBarsPadding(),
+                .navigationBarsPadding()
+                .padding(horizontal = 20.dp, vertical = 14.dp),
         ) {
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
-            Column(modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp)) {
+            Text(
+                text = stringResource(R.string.subscribe_supporting),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.inverseOnSurface.copy(alpha = 0.82f),
+            )
+            Spacer(modifier = Modifier.height(10.dp))
+            Button(
+                onClick = onSubscribe,
+                enabled = enabled,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 54.dp),
+                shape = RoundedCornerShape(14.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary,
+                ),
+            ) {
                 Text(
-                    text = stringResource(R.string.subscribe_supporting),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    text = stringResource(R.string.subscribe),
+                    style = MaterialTheme.typography.titleMedium,
                 )
-                Spacer(modifier = Modifier.height(8.dp))
-                Button(
-                    onClick = onSubscribe,
-                    enabled = enabled,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 52.dp),
-                    shape = RoundedCornerShape(16.dp),
-                ) {
-                    Text(
-                        text = stringResource(R.string.subscribe),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                }
             }
         }
     }

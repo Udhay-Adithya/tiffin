@@ -42,6 +42,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -54,6 +55,11 @@ import com.tiffin.app.ui.components.AccentIconBadge
 import com.tiffin.app.ui.components.KitchenCard
 import com.tiffin.app.ui.components.StatePanel
 import com.tiffin.app.ui.components.TiffinBowlMark
+import com.tiffin.app.ui.components.TiffinDabbaIllustration
+import com.tiffin.app.ui.theme.ChilliRed
+import com.tiffin.app.ui.theme.TiffinCream
+import com.tiffin.app.ui.theme.TiffinInk
+import com.tiffin.app.ui.theme.TiffinSaffron
 
 @Composable
 internal fun KitchenListScreen(
@@ -76,88 +82,131 @@ internal fun KitchenListScreen(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .statusBarsPadding()
             .navigationBarsPadding(),
     ) {
-        ListTopBar(
+        ListHero(
             isDebugBuild = isDebugBuild,
             debugScenario = debugScenario,
             onDebugScenarioChange = onDebugScenarioChange,
             onResetOnboarding = onResetOnboarding,
         )
 
-        when (state) {
-            KitchenListUiState.Loading -> ListLoading()
-            KitchenListUiState.Empty -> StatePanel(
-                modifier = Modifier.fillMaxSize(),
-                title = stringResource(R.string.list_empty),
-                message = stringResource(R.string.list_empty_hint),
-                actionLabel = stringResource(R.string.retry),
-                onAction = onRetry,
-                illustration = {
-                    TiffinBowlMark(
-                        size = 72.dp,
-                        containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                    )
-                },
-            )
+        Box(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth(),
+        ) {
+            when (state) {
+                KitchenListUiState.Loading -> ListLoading()
+                KitchenListUiState.Empty -> StatePanel(
+                    modifier = Modifier.fillMaxSize(),
+                    title = stringResource(R.string.list_empty),
+                    message = stringResource(R.string.list_empty_hint),
+                    actionLabel = stringResource(R.string.retry),
+                    onAction = onRetry,
+                    illustration = {
+                        TiffinBowlMark(
+                            size = 84.dp,
+                            containerColor = MaterialTheme.colorScheme.primaryContainer,
+                            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                        )
+                    },
+                )
 
-            KitchenListUiState.Error -> StatePanel(
-                modifier = Modifier.fillMaxSize(),
-                title = stringResource(R.string.list_error),
-                message = stringResource(R.string.list_error_hint),
-                actionLabel = stringResource(R.string.retry),
-                onAction = onRetry,
-                illustration = {
-                    AccentIconBadge(
-                        icon = Icons.Default.Warning,
-                        tint = MaterialTheme.colorScheme.onErrorContainer,
-                        containerColor = MaterialTheme.colorScheme.errorContainer,
-                    )
-                },
-            )
+                KitchenListUiState.Error -> StatePanel(
+                    modifier = Modifier.fillMaxSize(),
+                    title = stringResource(R.string.list_error),
+                    message = stringResource(R.string.list_error_hint),
+                    actionLabel = stringResource(R.string.retry),
+                    onAction = onRetry,
+                    illustration = {
+                        AccentIconBadge(
+                            icon = Icons.Default.Warning,
+                            tint = MaterialTheme.colorScheme.onErrorContainer,
+                            containerColor = MaterialTheme.colorScheme.errorContainer,
+                            size = 80.dp,
+                            shape = RoundedCornerShape(24.dp),
+                        )
+                    },
+                )
 
-            is KitchenListUiState.Content -> KitchenListContent(
-                kitchens = state.kitchens,
-                listState = listState,
-                onKitchenClick = { kitchenId ->
-                    if (!navigationLocked) {
-                        navigationLocked = true
-                        onKitchenClick(kitchenId)
-                    }
-                },
-            )
+                is KitchenListUiState.Content -> KitchenListContent(
+                    kitchens = state.kitchens,
+                    listState = listState,
+                    onKitchenClick = { kitchenId ->
+                        if (!navigationLocked) {
+                            navigationLocked = true
+                            onKitchenClick(kitchenId)
+                        }
+                    },
+                )
+            }
         }
     }
 }
 
 @Composable
-private fun ListTopBar(
+private fun ListHero(
     isDebugBuild: Boolean,
     debugScenario: LoadScenario,
     onDebugScenarioChange: (LoadScenario) -> Unit,
     onResetOnboarding: () -> Unit,
 ) {
-    Row(
+    Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 20.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
+            .clip(RoundedCornerShape(bottomStart = 30.dp, bottomEnd = 30.dp))
+            .background(TiffinInk)
+            .statusBarsPadding()
+            .padding(horizontal = 20.dp)
+            .padding(top = 10.dp, bottom = 24.dp),
     ) {
-        TiffinBowlMark(size = 38.dp)
-        Spacer(modifier = Modifier.width(10.dp))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            TiffinBowlMark(
+                size = 36.dp,
+                containerColor = ChilliRed,
+                contentColor = TiffinCream,
+            )
+            Spacer(modifier = Modifier.width(10.dp))
+            Text(
+                text = stringResource(R.string.app_name),
+                style = MaterialTheme.typography.titleLarge,
+                color = TiffinCream,
+            )
+            Spacer(modifier = Modifier.weight(1f))
+            if (isDebugBuild) {
+                DebugMenu(
+                    scenario = debugScenario,
+                    onScenarioChange = onDebugScenarioChange,
+                    onResetOnboarding = onResetOnboarding,
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(20.dp))
+
         Text(
-            text = stringResource(R.string.app_name),
-            style = MaterialTheme.typography.titleLarge,
-            color = MaterialTheme.colorScheme.onBackground,
+            text = stringResource(R.string.list_heading),
+            style = MaterialTheme.typography.displaySmall,
+            color = TiffinCream,
         )
-        Spacer(modifier = Modifier.weight(1f))
-        if (isDebugBuild) {
-            DebugMenu(
-                scenario = debugScenario,
-                onScenarioChange = onDebugScenarioChange,
-                onResetOnboarding = onResetOnboarding,
+        Spacer(modifier = Modifier.height(8.dp))
+        Row(verticalAlignment = Alignment.Bottom) {
+            Text(
+                text = stringResource(R.string.list_subheading),
+                style = MaterialTheme.typography.bodyMedium,
+                color = TiffinCream.copy(alpha = 0.82f),
+                modifier = Modifier.weight(1f),
+            )
+            Spacer(modifier = Modifier.width(12.dp))
+            TiffinDabbaIllustration(
+                modifier = Modifier.size(84.dp),
+                bodyColor = TiffinCream,
+                accentColor = TiffinSaffron,
+                steamColor = TiffinCream.copy(alpha = 0.70f),
             )
         }
     }
@@ -176,7 +225,7 @@ private fun DebugMenu(
             Icon(
                 imageVector = Icons.Default.MoreVert,
                 contentDescription = stringResource(R.string.debug_tools),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                tint = TiffinCream,
             )
         }
         DropdownMenu(
@@ -246,18 +295,18 @@ private fun ListLoading() {
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = Modifier.padding(bottom = 56.dp),
+            modifier = Modifier.padding(bottom = 48.dp),
         ) {
             CircularProgressIndicator(
                 color = MaterialTheme.colorScheme.primary,
                 trackColor = MaterialTheme.colorScheme.primaryContainer,
-                strokeWidth = 3.dp,
+                strokeWidth = 3.5.dp,
             )
             Spacer(modifier = Modifier.height(18.dp))
             Text(
                 text = stringResource(R.string.list_loading),
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onBackground,
             )
         }
     }
@@ -272,8 +321,8 @@ private fun KitchenListContent(
     LazyColumn(
         state = listState,
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 28.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
+        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 22.dp, bottom = 28.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         item(key = "list-header") {
             ListHeader(kitchenCount = kitchens.size)
@@ -292,31 +341,27 @@ private fun KitchenListContent(
 
 @Composable
 private fun ListHeader(kitchenCount: Int) {
-    Column(modifier = Modifier.fillMaxWidth()) {
-        Spacer(modifier = Modifier.height(4.dp))
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         Text(
-            text = stringResource(R.string.list_heading),
-            style = MaterialTheme.typography.headlineLarge,
+            text = stringResource(R.string.list_kitchens_heading),
+            style = MaterialTheme.typography.headlineSmall,
             color = MaterialTheme.colorScheme.onBackground,
+            modifier = Modifier.weight(1f),
         )
-        Spacer(modifier = Modifier.height(8.dp))
-        Text(
-            text = stringResource(R.string.list_subheading),
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Spacer(modifier = Modifier.height(14.dp))
+        Spacer(modifier = Modifier.width(12.dp))
         Surface(
-            shape = RoundedCornerShape(999.dp),
-            color = MaterialTheme.colorScheme.secondaryContainer,
+            shape = RoundedCornerShape(8.dp),
+            color = MaterialTheme.colorScheme.primaryContainer,
         ) {
             Text(
                 text = pluralStringResource(R.plurals.kitchen_count, kitchenCount, kitchenCount),
                 style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSecondaryContainer,
-                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
             )
         }
-        Spacer(modifier = Modifier.height(4.dp))
     }
 }
