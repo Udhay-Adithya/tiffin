@@ -87,7 +87,7 @@ val LightAccents = TiffinAccentColors(
     vegContainer = Color(0xFFDDF3E4),
     nonVeg = Color(0xFFB23A2E),
     nonVegContainer = Color(0xFFFBE3DF),
-    star = Color(0xFFB36A00),
+    star = Color(0xFF8F5500),
     starContainer = Color(0xFFFFECC7),
 )
 
