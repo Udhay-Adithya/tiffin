@@ -82,6 +82,7 @@
     <string name="paywall_start_cta">Start my ₹1 trial</string>
     <string name="paywall_processing">Starting your trial...</string>
     <string name="paywall_not_now">Not now</string>
+    <string name="paywall_error_title">Trial not started</string>
     <string name="paywall_error">Could not start your trial. Nothing was charged. Try again.</string>
     <string name="paywall_try_again">Try again</string>
     <string name="paywall_success_title">You\'re in!</string>
