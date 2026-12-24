@@ -1,0 +1,893 @@
+[
+  {
+    "id": "annapurna-ghar-ki-rasoi",
+    "name": "Annapurna Ghar Ki Rasoi",
+    "cuisine": "North Indian",
+    "pricePerTiffin": 120,
+    "diet": "veg",
+    "rating": 4.6,
+    "area": "Koramangala",
+    "distanceKm": 1.2,
+    "description": "Slow-cooked North Indian ghar ka khana with soft phulkas, seasonal sabzi and a fresh salad every day.",
+    "weeklyMenu": [
+      {
+        "day": "monday",
+        "dishes": [
+          "Phulka roti",
+          "Aloo matar sabzi",
+          "Dal tadka",
+          "Kachumber salad"
+        ]
+      },
+      {
+        "day": "tuesday",
+        "dishes": [
+          "Phulka roti",
+          "Paneer butter masala",
+          "Jeera rice",
+          "Boondi raita"
+        ]
+      },
+      {
+        "day": "wednesday",
+        "dishes": [
+          "Tawa roti",
+          "Bhindi masala",
+          "Dal fry",
+          "Green salad"
+        ]
+      },
+      {
+        "day": "thursday",
+        "dishes": [
+          "Phulka roti",
+          "Chole masala",
+          "Jeera rice",
+          "Onion salad"
+        ]
+      },
+      {
+        "day": "friday",
+        "dishes": [
+          "Tawa roti",
+          "Kadai paneer",
+          "Dal tadka",
+          "Cucumber raita"
+        ]
+      },
+      {
+        "day": "saturday",
+        "dishes": [
+          "Puri",
+          "Aloo ki sabzi",
+          "Dal makhani",
+          "Pickle and salad"
+        ]
+      },
+      {
+        "day": "sunday",
+        "dishes": [
+          "Phulka roti",
+          "Veg kofta curry",
+          "Pulao",
+          "Kachumber salad"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "madras-tiffin-room",
+    "name": "Madras Tiffin Room",
+    "cuisine": "South Indian",
+    "pricePerTiffin": 95,
+    "diet": "veg",
+    "rating": 4.8,
+    "area": "Indiranagar",
+    "distanceKm": 2.1,
+    "description": "Crisp dosas, fluffy idlis and homely sambar with coconut chutney, ground fresh each morning.",
+    "weeklyMenu": [
+      {
+        "day": "monday",
+        "dishes": [
+          "Masala dosa",
+          "Sambar",
+          "Coconut chutney"
+        ]
+      },
+      {
+        "day": "tuesday",
+        "dishes": [
+          "Idli",
+          "Sambar",
+          "Coconut chutney",
+          "Medu vada"
+        ]
+      },
+      {
+        "day": "wednesday",
+        "dishes": [
+          "Set dosa",
+          "Vegetable kurma",
+          "Coconut chutney"
+        ]
+      },
+      {
+        "day": "thursday",
+        "dishes": [
+          "Ven pongal",
+          "Sambar",
+          "Coconut chutney",
+          "Medu vada"
+        ]
+      },
+      {
+        "day": "friday",
+        "dishes": [
+          "Rava dosa",
+          "Sambar",
+          "Tomato chutney"
+        ]
+      },
+      {
+        "day": "saturday",
+        "dishes": [
+          "Upma",
+          "Coconut chutney",
+          "Kesari bath"
+        ]
+      },
+      {
+        "day": "sunday",
+        "dishes": [
+          "Masala dosa",
+          "Idli",
+          "Sambar",
+          "Coconut chutney"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "biryani-bhavan",
+    "name": "Biryani Bhavan",
+    "cuisine": "Hyderabadi",
+    "pricePerTiffin": 160,
+    "diet": "non-veg",
+    "rating": 4.5,
+    "area": "HSR Layout",
+    "distanceKm": 3.4,
+    "description": "Dum-cooked Hyderabadi biryani with mirchi ka salan and cool raita, portioned generously for a full meal.",
+    "weeklyMenu": [
+      {
+        "day": "monday",
+        "dishes": [
+          "Chicken dum biryani",
+          "Mirchi ka salan",
+          "Onion raita"
+        ]
+      },
+      {
+        "day": "tuesday",
+        "dishes": [
+          "Mutton biryani",
+          "Mirchi ka salan",
+          "Cucumber raita"
+        ]
+      },
+      {
+        "day": "wednesday",
+        "dishes": [
+          "Chicken 65 biryani",
+          "Onion raita",
+          "Shorba"
+        ]
+      },
+      {
+        "day": "thursday",
+        "dishes": [
+          "Chicken dum biryani",
+          "Mirchi ka salan",
+          "Onion raita"
+        ]
+      },
+      {
+        "day": "friday",
+        "dishes": [
+          "Mutton biryani",
+          "Mirchi ka salan",
+          "Cucumber raita"
+        ]
+      },
+      {
+        "day": "saturday",
+        "dishes": [
+          "Egg biryani",
+          "Mirchi ka salan",
+          "Onion raita"
+        ]
+      },
+      {
+        "day": "sunday",
+        "dishes": [
+          "Chicken dum biryani",
+          "Mirchi ka salan",
+          "Onion raita",
+          "Double ka meetha"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "maa-kalis-rasoi",
+    "name": "Maa Kali's Rasoi",
+    "cuisine": "Bengali",
+    "pricePerTiffin": 140,
+    "diet": "non-veg",
+    "rating": 4.4,
+    "area": "BTM Layout",
+    "distanceKm": 2.8,
+    "description": "Comforting Bengali home meals with fresh fish curry, dal and steamed rice, cooked light and fragrant.",
+    "weeklyMenu": [
+      {
+        "day": "monday",
+        "dishes": [
+          "Steamed rice",
+          "Rohu fish curry",
+          "Masoor dal",
+          "Aloo posto"
+        ]
+      },
+      {
+        "day": "tuesday",
+        "dishes": [
+          "Steamed rice",
+          "Chicken kosha",
+          "Moong dal",
+          "Cucumber salad"
+        ]
+      },
+      {
+        "day": "wednesday",
+        "dishes": [
+          "Steamed rice",
+          "Egg curry",
+          "Dal",
+          "Begun bhaja"
+        ]
+      },
+      {
+        "day": "thursday",
+        "dishes": [
+          "Steamed rice",
+          "Rohu fish curry",
+          "Cholar dal",
+          "Lau ghonto"
+        ]
+      },
+      {
+        "day": "friday",
+        "dishes": [
+          "Steamed rice",
+          "Chicken curry",
+          "Dal",
+          "Aloo bhaja"
+        ]
+      },
+      {
+        "day": "saturday",
+        "dishes": [
+          "Kolkata chicken biryani",
+          "Raita",
+          "Boiled egg"
+        ]
+      },
+      {
+        "day": "sunday",
+        "dishes": [
+          "Steamed rice",
+          "Mutton kosha",
+          "Dal",
+          "Mishti doi"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gujarati-thali-ghar",
+    "name": "Gujarati Thali Ghar",
+    "cuisine": "Gujarati",
+    "pricePerTiffin": 115,
+    "diet": "veg",
+    "rating": 4.3,
+    "area": "Jayanagar",
+    "distanceKm": 4.2,
+    "description": "A balanced Gujarati thali with dal, shaak, rotli and a touch of jaggery, just like Sunday lunch at home.",
+    "weeklyMenu": [
+      {
+        "day": "monday",
+        "dishes": [
+          "Rotli",
+          "Gujarati dal",
+          "Undhiyu",
+          "Chaas"
+        ]
+      },
+      {
+        "day": "tuesday",
+        "dishes": [
+          "Rotli",
+          "Kadhi",
+          "Aloo shaak",
+          "Steamed rice"
+        ]
+      },
+      {
+        "day": "wednesday",
+        "dishes": [
+          "Rotli",
+          "Dal dhokli",
+          "Bhindi shaak",
+          "Chaas"
+        ]
+      },
+      {
+        "day": "thursday",
+        "dishes": [
+          "Rotli",
+          "Chana masala",
+          "Cabbage shaak",
+          "Jeera rice"
+        ]
+      },
+      {
+        "day": "friday",
+        "dishes": [
+          "Rotli",
+          "Methi kadhi",
+          "Batata nu shaak",
+          "Chaas"
+        ]
+      },
+      {
+        "day": "saturday",
+        "dishes": [
+          "Thepla",
+          "Gujarati kadhi",
+          "Aloo shaak",
+          "Chaas"
+        ]
+      },
+      {
+        "day": "sunday",
+        "dishes": [
+          "Rotli",
+          "Paneer nu shaak",
+          "Dal",
+          "Jeera rice"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "punjabi-dhaba-home",
+    "name": "Punjabi Dhaba Home",
+    "cuisine": "Punjabi",
+    "pricePerTiffin": 150,
+    "diet": "non-veg",
+    "rating": 4.6,
+    "area": "Marathahalli",
+    "distanceKm": 5.1,
+    "description": "Hearty Punjabi plates with tandoori roti, rich gravies and a generous portion of jeera rice.",
+    "weeklyMenu": [
+      {
+        "day": "monday",
+        "dishes": [
+          "Tandoori roti",
+          "Butter chicken",
+          "Jeera rice",
+          "Onion salad"
+        ]
+      },
+      {
+        "day": "tuesday",
+        "dishes": [
+          "Tandoori roti",
+          "Dal makhani",
+          "Aloo gobi",
+          "Jeera rice"
+        ]
+      },
+      {
+        "day": "wednesday",
+        "dishes": [
+          "Laccha paratha",
+          "Chicken curry",
+          "Dal tadka",
+          "Green salad"
+        ]
+      },
+      {
+        "day": "thursday",
+        "dishes": [
+          "Tandoori roti",
+          "Egg curry",
+          "Jeera rice",
+          "Onion salad"
+        ]
+      },
+      {
+        "day": "friday",
+        "dishes": [
+          "Tandoori roti",
+          "Mutton rogan josh",
+          "Jeera rice",
+          "Green salad"
+        ]
+      },
+      {
+        "day": "saturday",
+        "dishes": [
+          "Laccha paratha",
+          "Paneer tikka masala",
+          "Dal makhani",
+          "Onion salad"
+        ]
+      },
+      {
+        "day": "sunday",
+        "dishes": [
+          "Tandoori roti",
+          "Chicken do pyaza",
+          "Jeera rice",
+          "Raita"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "coastal-curry-house",
+    "name": "Coastal Curry House",
+    "cuisine": "Mangalorean",
+    "pricePerTiffin": 155,
+    "diet": "non-veg",
+    "rating": 4.7,
+    "area": "Bellandur",
+    "distanceKm": 4.8,
+    "description": "Coconut-rich Mangalorean curries with red rice and tangy sol kadhi, cooked the coastal way.",
+    "weeklyMenu": [
+      {
+        "day": "monday",
+        "dishes": [
+          "Red rice",
+          "Chicken gassi",
+          "Sol kadhi",
+          "Cabbage palya"
+        ]
+      },
+      {
+        "day": "tuesday",
+        "dishes": [
+          "Red rice",
+          "Fish curry",
+          "Sol kadhi",
+          "Beans palya"
+        ]
+      },
+      {
+        "day": "wednesday",
+        "dishes": [
+          "Neer dosa",
+          "Chicken sukka",
+          "Coconut chutney"
+        ]
+      },
+      {
+        "day": "thursday",
+        "dishes": [
+          "Red rice",
+          "Prawn gassi",
+          "Sol kadhi",
+          "Cucumber salad"
+        ]
+      },
+      {
+        "day": "friday",
+        "dishes": [
+          "Red rice",
+          "Mackerel curry",
+          "Beans palya",
+          "Sol kadhi"
+        ]
+      },
+      {
+        "day": "saturday",
+        "dishes": [
+          "Neer dosa",
+          "Mutton curry",
+          "Coconut chutney"
+        ]
+      },
+      {
+        "day": "sunday",
+        "dishes": [
+          "Red rice",
+          "Chicken ghee roast",
+          "Sol kadhi",
+          "Cabbage palya"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jain-shuddh-bhojnalaya",
+    "name": "Jain Shuddh Bhojnalaya",
+    "cuisine": "Jain",
+    "pricePerTiffin": 105,
+    "diet": "veg",
+    "rating": 4.5,
+    "area": "Malleshwaram",
+    "distanceKm": 6.0,
+    "description": "Sattvik Jain meals without onion, garlic or root vegetables, simple, light and full of flavour.",
+    "weeklyMenu": [
+      {
+        "day": "monday",
+        "dishes": [
+          "Phulka roti",
+          "Moong dal",
+          "Lauki sabzi",
+          "Steamed rice"
+        ]
+      },
+      {
+        "day": "tuesday",
+        "dishes": [
+          "Phulka roti",
+          "Chana masala",
+          "Bhindi sabzi",
+          "Steamed rice"
+        ]
+      },
+      {
+        "day": "wednesday",
+        "dishes": [
+          "Rotli",
+          "Dal tadka",
+          "Cabbage sabzi",
+          "Jeera rice"
+        ]
+      },
+      {
+        "day": "thursday",
+        "dishes": [
+          "Phulka roti",
+          "Kadhi",
+          "Matar sabzi",
+          "Steamed rice"
+        ]
+      },
+      {
+        "day": "friday",
+        "dishes": [
+          "Phulka roti",
+          "Moong dal",
+          "Tinda sabzi",
+          "Steamed rice"
+        ]
+      },
+      {
+        "day": "saturday",
+        "dishes": [
+          "Puri",
+          "Chana masala",
+          "Moong dal",
+          "Cucumber salad"
+        ]
+      },
+      {
+        "day": "sunday",
+        "dishes": [
+          "Phulka roti",
+          "Paneer sabzi",
+          "Dal",
+          "Jeera rice"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "marathi-mavla-mess",
+    "name": "Marathi Mavla Mess",
+    "cuisine": "Maharashtrian",
+    "pricePerTiffin": 100,
+    "diet": "veg",
+    "rating": 4.2,
+    "area": "Rajajinagar",
+    "distanceKm": 5.6,
+    "description": "Everyday Maharashtrian mess food with bhakri, pitla and a spicy thecha that wakes up the whole plate.",
+    "weeklyMenu": [
+      {
+        "day": "monday",
+        "dishes": [
+          "Jowar bhakri",
+          "Pithla",
+          "Steamed rice",
+          "Thecha"
+        ]
+      },
+      {
+        "day": "tuesday",
+        "dishes": [
+          "Misal pav",
+          "Onion lemon",
+          "Buttermilk"
+        ]
+      },
+      {
+        "day": "wednesday",
+        "dishes": [
+          "Jowar bhakri",
+          "Palak dal",
+          "Steamed rice",
+          "Koshimbir"
+        ]
+      },
+      {
+        "day": "thursday",
+        "dishes": [
+          "Chapati",
+          "Vangi bharit",
+          "Dal",
+          "Steamed rice"
+        ]
+      },
+      {
+        "day": "friday",
+        "dishes": [
+          "Puri",
+          "Batata bhaji",
+          "Usal",
+          "Buttermilk"
+        ]
+      },
+      {
+        "day": "saturday",
+        "dishes": [
+          "Jowar bhakri",
+          "Zunka",
+          "Steamed rice",
+          "Thecha"
+        ]
+      },
+      {
+        "day": "sunday",
+        "dishes": [
+          "Chapati",
+          "Paneer masala",
+          "Jeera rice",
+          "Koshimbir"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lucknowi-handi",
+    "name": "Lucknowi Handi",
+    "cuisine": "Awadhi",
+    "pricePerTiffin": 170,
+    "diet": "non-veg",
+    "rating": 4.8,
+    "area": "Frazer Town",
+    "distanceKm": 5.9,
+    "description": "Slow-cooked Awadhi gravies with fragrant sheermal and dum biryani, finished with kewra and saffron.",
+    "weeklyMenu": [
+      {
+        "day": "monday",
+        "dishes": [
+          "Sheermal",
+          "Lucknowi chicken korma",
+          "Mutton yakhni pulao"
+        ]
+      },
+      {
+        "day": "tuesday",
+        "dishes": [
+          "Sheermal",
+          "Mutton nihari",
+          "Steamed rice",
+          "Onion salad"
+        ]
+      },
+      {
+        "day": "wednesday",
+        "dishes": [
+          "Awadhi chicken biryani",
+          "Raita",
+          "Salad"
+        ]
+      },
+      {
+        "day": "thursday",
+        "dishes": [
+          "Sheermal",
+          "Chicken kali mirch",
+          "Peas pulao",
+          "Raita"
+        ]
+      },
+      {
+        "day": "friday",
+        "dishes": [
+          "Mutton dum biryani",
+          "Raita",
+          "Onion salad"
+        ]
+      },
+      {
+        "day": "saturday",
+        "dishes": [
+          "Sheermal",
+          "Egg kofta curry",
+          "Steamed rice"
+        ]
+      },
+      {
+        "day": "sunday",
+        "dishes": [
+          "Awadhi chicken biryani",
+          "Mutton korma",
+          "Raita",
+          "Phirni"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kerala-mess",
+    "name": "Kerala Mess",
+    "cuisine": "Malayali",
+    "pricePerTiffin": 145,
+    "diet": "non-veg",
+    "rating": 4.6,
+    "area": "Whitefield",
+    "distanceKm": 8.2,
+    "description": "Kerala sadhya-style plates with coconut, curry leaves and a rotating non-veg special, served with matta rice.",
+    "weeklyMenu": [
+      {
+        "day": "monday",
+        "dishes": [
+          "Matta rice",
+          "Chicken stew",
+          "Thoran",
+          "Pappadam"
+        ]
+      },
+      {
+        "day": "tuesday",
+        "dishes": [
+          "Matta rice",
+          "Fish molee",
+          "Cabbage thoran",
+          "Pappadam"
+        ]
+      },
+      {
+        "day": "wednesday",
+        "dishes": [
+          "Appam",
+          "Kadala curry",
+          "Coconut chutney"
+        ]
+      },
+      {
+        "day": "thursday",
+        "dishes": [
+          "Matta rice",
+          "Chicken ularthiyathu",
+          "Thoran",
+          "Pappadam"
+        ]
+      },
+      {
+        "day": "friday",
+        "dishes": [
+          "Matta rice",
+          "Prawn curry",
+          "Thoran",
+          "Pappadam"
+        ]
+      },
+      {
+        "day": "saturday",
+        "dishes": [
+          "Idiyappam",
+          "Egg curry",
+          "Kadala curry"
+        ]
+      },
+      {
+        "day": "sunday",
+        "dishes": [
+          "Matta rice",
+          "Chicken biryani",
+          "Raita",
+          "Pappadam"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rajasthani-rasoi",
+    "name": "Rajasthani Rasoi",
+    "cuisine": "Rajasthani",
+    "pricePerTiffin": 125,
+    "diet": "veg",
+    "rating": 4.4,
+    "area": "Basavanagudi",
+    "distanceKm": 4.9,
+    "description": "Rustic Rajasthani thali with ghee-rich rotis, dal baati on Fridays and a cooling chaas on the side.",
+    "weeklyMenu": [
+      {
+        "day": "monday",
+        "dishes": [
+          "Bajra roti",
+          "Dal",
+          "Gatte ki sabzi",
+          "Chaas"
+        ]
+      },
+      {
+        "day": "tuesday",
+        "dishes": [
+          "Wheat roti",
+          "Ker sangri",
+          "Dal",
+          "Steamed rice"
+        ]
+      },
+      {
+        "day": "wednesday",
+        "dishes": [
+          "Bajra roti",
+          "Papad ki sabzi",
+          "Dal",
+          "Chaas"
+        ]
+      },
+      {
+        "day": "thursday",
+        "dishes": [
+          "Wheat roti",
+          "Aloo mangodi",
+          "Dal",
+          "Steamed rice"
+        ]
+      },
+      {
+        "day": "friday",
+        "dishes": [
+          "Bajra roti",
+          "Dal baati",
+          "Churma"
+        ]
+      },
+      {
+        "day": "saturday",
+        "dishes": [
+          "Wheat roti",
+          "Paneer lababdar",
+          "Jeera rice",
+          "Chaas"
+        ]
+      },
+      {
+        "day": "sunday",
+        "dishes": [
+          "Bajra roti",
+          "Dal baati churma",
+          "Gatte ki sabzi",
+          "Chaas"
+        ]
+      }
+    ]
+  }
+]
