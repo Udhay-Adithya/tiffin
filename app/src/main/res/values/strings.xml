@@ -53,6 +53,7 @@
     <string name="plan_active">Tiffin plan active</string>
     <string name="plan_price">₹249/month</string>
     <string name="detail_not_found">This kitchen is no longer available.</string>
+    <string name="detail_not_found_hint">It may have closed or moved to a new neighbourhood.</string>
     <string name="back_to_kitchens">Back to kitchens</string>
 
     <!-- Days -->
