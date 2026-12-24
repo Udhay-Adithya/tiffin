@@ -74,4 +74,15 @@ class AnalyticsTest {
         assertEquals("TiffinAnalytics", logged.single().first)
         assertTrue(logged.single().second.startsWith("app_opened "))
     }
+
+    @Test
+    fun `trackSafely swallows sink failures`() {
+        val failing = object : Analytics {
+            override fun track(event: AnalyticsEvent) {
+                throw IllegalStateException("sink offline")
+            }
+        }
+
+        failing.trackSafely(AnalyticsEvent.AppOpened(launchNumber = 1, entitlement = "free"))
+    }
 }

@@ -7,6 +7,14 @@ interface Analytics {
     fun track(event: AnalyticsEvent)
 }
 
+fun Analytics.trackSafely(event: AnalyticsEvent) {
+    try {
+        track(event)
+    } catch (_: Exception) {
+        // Analytics must never change user-facing behavior.
+    }
+}
+
 sealed class AnalyticsEvent {
     abstract val name: String
     abstract val params: Map<String, String>
