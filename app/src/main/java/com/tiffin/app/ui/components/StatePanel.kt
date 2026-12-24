@@ -94,8 +94,8 @@ internal fun AccentIconBadge(
 @Composable
 internal fun SectionHeading(
     title: String,
-    subtitle: String? = null,
     modifier: Modifier = Modifier,
+    subtitle: String? = null,
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
         Text(

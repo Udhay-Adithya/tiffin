@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="TypographyEllipsis">
     <string name="app_name">Tiffin</string>
 
     <!-- Startup -->
@@ -14,7 +14,6 @@
     <string name="list_error">We couldn\'t load kitchens.</string>
     <string name="list_error_hint">Something got in the way. Give it another try.</string>
     <string name="retry">Retry</string>
-    <string name="kitchen_count">%1$d kitchens</string>
     <string name="price_per_tiffin">%1$s / tiffin</string>
     <string name="distance_away">%1$s km away</string>
     <string name="diet_veg">Veg</string>
@@ -47,7 +46,7 @@
     <string name="slot_dinner">Dinner</string>
     <string name="slot_dinner_window">19:00 to 20:00</string>
     <string name="subscribe">Subscribe</string>
-    <string name="subscribe_supporting">₹1 today, then ₹249/month after 24 hours</string>
+    <string name="subscribe_supporting">₹1 today, then ₹249 a month after 24 hours</string>
     <string name="trial_active">₹1 trial active</string>
     <string name="trial_starts_on">₹249/month starts on %1$s</string>
     <string name="plan_active">Tiffin plan active</string>
@@ -55,6 +54,11 @@
     <string name="detail_not_found">This kitchen is no longer available.</string>
     <string name="detail_not_found_hint">It may have closed or moved to a new neighbourhood.</string>
     <string name="back_to_kitchens">Back to kitchens</string>
+
+    <plurals name="kitchen_count">
+        <item quantity="one">%1$d kitchen</item>
+        <item quantity="other">%1$d kitchens</item>
+    </plurals>
 
     <!-- Days -->
     <string name="day_monday">Monday</string>
