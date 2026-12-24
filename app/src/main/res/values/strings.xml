@@ -6,9 +6,13 @@
     <string name="startup_loading">Setting the table...</string>
 
     <!-- List -->
+    <string name="list_heading">Home kitchens, near you.</string>
+    <string name="list_subheading">Daily tiffin from neighbourhood kitchens, cooked with care.</string>
     <string name="list_loading">Finding kitchens near you...</string>
     <string name="list_empty">No kitchens are available right now.</string>
+    <string name="list_empty_hint">Fresh home kitchens are being added soon.</string>
     <string name="list_error">We couldn\'t load kitchens.</string>
+    <string name="list_error_hint">Something got in the way. Give it another try.</string>
     <string name="retry">Retry</string>
     <string name="kitchen_count">%1$d kitchens</string>
     <string name="price_per_tiffin">%1$s / tiffin</string>
