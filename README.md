@@ -7,7 +7,7 @@ Android app for ordering a daily tiffin from home kitchens nearby. Free users br
 - **Real payment SDK and billing backend.** The brief asks for a fake ₹1 purchase that persists, so the trial and the 24-hour conversion to the ₹249 a month plan are simulated locally. A real billing integration would add SDK setup, product configuration, and server verification without changing the three-screen scope.
 - **Backend, accounts, login, and order history.** There is no backend to call and the assignment is scoped to browsing, detail, and paywall. The catalog is a bundled JSON asset and the single local user needs no account.
 - **Search, filters, sorting, and cart.** Twelve kitchens do not need discovery tooling yet. The time budget went into real loading, empty, and error states, the paywall disclosure, and lifecycle correctness instead.
-- **Remote images and network access.** Kitchen cards use typography, colour, and a drawn bowl mark instead of remote photos. This keeps every state deterministic and offline, and removes the need for the INTERNET permission.
+- **Remote images and network access.** Kitchen cards and detail heroes use typography, bold colour blocking, and drawn tiffin-carrier artwork instead of remote photos. This keeps every state deterministic and offline, and removes the need for the INTERNET permission.
 - **Room, Hilt, and KSP.** Durable state is four small preferences (launch count, trial start, paid activation, per-kitchen slot) and dependencies are wired once in `AppContainer`. DataStore and manual constructor injection avoid annotation processing and keep build time down.
 - **Navigation 3.** Navigation Compose 2.10.2 with type-safe serializable routes is enough for three destinations and gives predictable back stack restoration.
 - **Tablet and foldable layouts, widgets, deep links, release minification, and release signing.** The deliverable is an installable debug APK covering the three screens; these items would broaden scope without strengthening the submission.
@@ -118,6 +118,7 @@ Design records:
 - `constitution.md`: stack, boundaries, Kotlin rules, testing mandate
 - `docs/specs/001-tiffin-app.md`: feature specification with acceptance criteria
 - `docs/plans/001-tiffin-app-plan.md`: contracts, file map, test plan
+- `PRODUCT.md` and `DESIGN.md`: product truth and visual system (ink poster blocks, chilli-red actions, default system font, drawn tiffin artwork)
 
 ## Data
 
