@@ -1,0 +1,26 @@
+# Local notes and machine-specific files
+NOTES.local.md
+.DS_Store
+local.properties
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+
+# Gradle
+.gradle/
+build/
+.kotlin/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Build output
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Signing material
+*.keystore
+*.jks
