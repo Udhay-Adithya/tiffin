@@ -386,7 +386,7 @@ Acceptance criteria:
 - **NFR-05 Theme and system bars:** Light and dark themes with the same warm home-kitchen identity. Edge-to-edge layout with readable system bar icon contrast and scrim protection behind controls.
 - **NFR-06 Robustness:** No crash for bad dataset, unknown kitchen id, storage read or write failure, double taps, rotation, process death, or force-stop.
 - **NFR-07 Privacy:** No personal data is collected. Analytics stays in Logcat. No secrets or keys are present in the app.
-- **NFR-08 Visual quality:** Three distinct screens with a warm, editorial home-kitchen look: cream surfaces, terracotta accent, herb green and brick red diet markers, amber rating accents, rounded cards, clear hierarchy. Loading, empty, error, locked, trial, and paid states are visually distinct.
+- **NFR-08 Visual quality:** Three distinct screens with a bold food-delivery poster look: ink-black hero panels, chilli-red primary actions, warm neutral paper surfaces, saffron and herb accents, drawn steel tiffin-carrier artwork on list cards and detail heroes, default system typography with heavy display weights, crisp 1 dp borders, and clear hierarchy. Loading, empty, error, locked, trial, and paid states are visually distinct.
 - **NFR-09 Verification aids:** Debug builds expose the tools in Section 13; release behavior never exposes them.
 
 Acceptance criteria:
