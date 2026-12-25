@@ -1,12 +1,13 @@
 # Tiffin Design System
 
-Visual direction for the Tiffin Android app. The interface is a high-energy Indian food-delivery poster translated into Material 3 Compose: ink-black hero blocks, chilli-red actions, warm neutral paper, saffron and herb accents, default system typography, and drawn steel tiffin-carrier artwork instead of stock photography.
+Clean consumer food-delivery UI built with Material 3 Compose: one vibrant crimson header block, calm neutral surfaces, real locally bundled food photography (zero network calls), and the default system font (`FontFamily.Default`).
 
-## Design Thesis
+## Design Principles
 
-- **Own-world:** bold flat colour blocking and a hand-built tiffin carrier illustration system. Every screen opens with a dark ink poster panel and returns to a light paper surface with crisp 1 dp borders.
-- **What it refuses:** warm cream ground, serif display faces, terracotta accents, pill badges everywhere, eyebrow kickers, and nested rounded cards.
-- **Font rule:** default system font only (`FontFamily.Default`), carried by heavy display weights and tight display tracking, never a custom or serif face.
+- **Simple and appetizing:** one brand header with soft bottom-rounded corners leads directly into clean white cards and real food photography.
+- **No poster clutter:** avoid dark ink slabs stamped across every screen, avoid drawn geometric clipart replacing real photos, and keep borders hairline and quiet.
+- **Offline by design:** all 12 kitchen photos and the hero bowl photo ship as optimized WebP drawables inside `app/src/main/res/drawable-nodpi/`. Zero `INTERNET` permission and zero image-loading libraries.
+- **Default font only:** `FontFamily.Default` (Roboto on Android) across every role, carried by clear size and weight steps (`Bold` / `SemiBold` / `Medium` / `Regular`) and tabular numerals (`tnum`) on prices, ratings, and slot times.
 
 ## Color Roles
 
@@ -14,87 +15,63 @@ Tokens live in `app/src/main/java/com/tiffin/app/ui/theme/Color.kt` and are wire
 
 | Role | Light | Dark | Use |
 |---|---|---|---|
-| primary | `#CE2B1F` | `#FF8F7A` | Primary CTAs, prices, active highlights |
-| onPrimary | `#FFFFFF` | `#4A0D05` | Text and icons on primary |
-| primaryContainer | `#FFDAD2` | `#7A1F14` | Count tags, quiet emphasis |
-| secondary | `#157A4B` | `#8ADFB2` | Herb green, confirmations |
-| inverseSurface | `#151311` | `#F6EDE4` | Locked panels, plan status, disclosure block, Subscribe bar, today menu row |
-| inverseOnSurface | `#FFF4E4` | `#2A221D` | Text on inverse surfaces |
-| inversePrimary | `#FFB1A1` | `#A32215` | Info icon on inverse disclosure block |
-| background | `#F7F4F0` | `#12100E` | Screen ground |
-| surface | `#FFFFFF` | `#1A1613` | Kitchen cards, menu table, slot tiles |
-| surfaceContainerLow | `#FCFAF7` | `#171311` | Metric strip, price breakdown, error panel |
-| onSurfaceVariant | `#5A5048` | `#CFC2B6` | Supporting copy and labels |
-| outlineVariant | `#DAD1C8` | `#4A4038` | 1 dp borders and dividers |
-| error / errorContainer | `#B3261E` / `#FFDAD6` | `#FFB4AB` / `#93000A` | Retry and error states |
+| heroBackground (`LocalTiffinAccents`) | `#D62839` | `#8F1626` | List hero, Paywall offer hero, Startup gate |
+| primary | `#D62839` | `#FF6B78` | Primary CTAs, prices, active states |
+| onPrimary | `#FFFFFF` | `#3B080E` | Text and icons on primary |
+| primaryContainer | `#FFF1F3` | `#3A161C` | Today menu row tint, selected slot fill, subtle badges |
+| onPrimaryContainer | `#8C1322` | `#FFD6DA` | Text on primaryContainer |
+| secondary | `#146C43` | `#6EE7A8` | Active plan confirmations, paywall checkmarks, success header |
+| secondaryContainer | `#ECFDF3` | `#112A1F` | Trial/Paid status card, paywall success body |
+| background | `#F6F6F7` | `#0F0F11` | Screen ground |
+| surface | `#FFFFFF` | `#1A1A1E` | Kitchen cards, menu card, detail sheet, sticky bottom bars |
+| surfaceVariant | `#F4F4F6` | `#232328` | Metric strip, locked menu card, locked slot note |
+| onSurface | `#18181B` | `#F4F4F5` | Primary copy |
+| onSurfaceVariant | `#5E5E66` | `#A6A6B0` | Supporting copy and metadata |
+| outlineVariant | `#EAEAEF` | `#2E2E35` | 1 dp hairline borders and dividers |
+| error / errorContainer | `#B42318` / `#FEF3F2` | `#FF8A80` / `#381614` | Error states and retry panels |
 
-Brand constants always used on ink poster panels: `TiffinInk #151311`, `TiffinCream #FFF4E4`, `TiffinRedBright #FF5138`, `TiffinSaffron #FFB629`.
-
-Accent tokens (`LocalTiffinAccents`): veg `#146C43` (dark `#8ADFB2`), non-veg `#A62B20` (dark `#FFB0A4`), rating star `#B45309` (dark `#FFC24B`). Veg and non-veg are always shown with words, a symbol, and colour, never colour alone.
-
-Contrast checks: white on primary is 5.26:1, primary on background 4.80:1, cream on ink 17.04:1, inverse text on inverse surface above 12:1, veg and non-veg labels above 5.8:1 on surfaces, dark theme body text above 10:1.
+Diet and rating accents (`LocalTiffinAccents`): veg `#157347` (dark `#6EE7A8`), non-veg `#B42318` (dark `#FF8A80`), star `#B45309` (dark `#FBBF24`). Veg and non-veg are always communicated with words, the Indian square-dot symbol, and colour.
 
 ## Typography
 
-`app/src/main/java/com/tiffin/app/ui/theme/Type.kt`, `FontFamily.Default` across every role:
+`app/src/main/java/com/tiffin/app/ui/theme/Type.kt`, `FontFamily.Default` throughout:
 
-| Role | Size / weight | Use |
-|---|---|---|
-| displaySmall | 32 sp Black, -0.5 sp tracking | List hero and paywall hero headlines |
-| headlineLarge | 28 sp Bold | Kitchen name on Detail |
-| headlineMedium | 24 sp Bold | Paywall price amounts |
-| headlineSmall | 20 sp Bold | Section headings and state panel titles |
-| titleLarge | 20 sp Bold | Brand lockup, card names, locked menu heading |
-| titleMedium | 16 sp SemiBold | Buttons, menu day labels, metric values |
-| bodyLarge / bodyMedium / bodySmall | 16 / 14 / 12 sp Regular | Disclosure, copy, metadata |
-| labelLarge / labelMedium / labelSmall | 14 / 12 / 11 sp Bold or SemiBold | Tags, metric labels, slot windows |
+- `displaySmall` 28 sp Bold: List and Paywall hero headlines.
+- `headlineLarge` 26 sp Bold: Kitchen name on Detail.
+- `headlineMedium` 22 sp Bold: Paywall price timeline amounts.
+- `headlineSmall` 19 sp SemiBold: Section headings and state panel titles.
+- `titleLarge` 18 sp SemiBold: Brand wordmark, card kitchen names.
+- `titleMedium` / `titleSmall` 16 / 14 sp SemiBold: Buttons, slot titles, prices, menu days.
+- `bodyLarge` / `bodyMedium` / `bodySmall` 16 / 14 / 12 sp Regular: Disclosure, descriptions, dishes, metadata.
+- `labelLarge` / `labelMedium` / `labelSmall` 14 / 12 / 11 sp SemiBold/Medium: Ratings, diet badges, tags.
 
-Uppercase letter-spaced labels appear only on small tags and metric labels, never as an eyebrow above a headline.
+## Shape and Surfaces
 
-## Shape and Elevation
+`Shape.kt`: extraSmall 6 dp, small 10 dp, medium 14 dp, large 18 dp, extraLarge 24 dp.
 
-`Shape.kt`: extraSmall 6 dp, small 10 dp, medium 14 dp, large 22 dp, extraLarge 30 dp.
+- Hero blocks use 28 dp bottom corners.
+- Kitchen cards use 18 dp corners, 176 dp edge-to-edge food photo, top-end rating badge pill, and 1 dp `outlineVariant` hairline border.
+- Detail sheet rises 22 dp over the 252 dp food photo hero with 24 dp top corners.
+- Buttons and selection tiles use 14 dp corners; state panel retry buttons use 12 dp.
+- Bottom sticky bars sit on `surface` with a single 1 dp top hairline divider.
 
-- Buttons and selection tiles use 14 to 18 dp corners, not fully rounded pills.
-- Kitchen cards use 24 dp corners with a 132 dp artwork band and a 1 dp `outlineVariant` border.
-- Detail sheet overlaps the 218 dp artwork hero by 26 dp with 28 dp top corners.
-- Paywall sheet overlaps the ink hero with 30 dp top corners.
-- Depth comes from flat contrasting blocks and tonal surfaces. No soft decorative shadows; borders are 1 dp and dividers are 1 dp.
+## Food Photography Assets
 
-## Artwork System
+`app/src/main/java/com/tiffin/app/ui/components/KitchenPhoto.kt` maps each kitchen ID to a bundled `800×520` WebP drawable (`res/drawable-nodpi/kitchen_*.webp`) plus `hero_tiffin_bowl.webp` (`512×512`) for the List and Paywall circular hero thumbnails. Images are purely decorative and excluded from accessibility semantics.
 
-`app/src/main/java/com/tiffin/app/ui/components/TiffinDabbaArt.kt` draws a three-tier steel tiffin carrier with handle arch, side clasp, tier rivets, and steam curls on Compose Canvas.
+Total bundled size: ~964 KB.
 
-- `KitchenArtwork(kitchenId)` fills a card or detail hero with a bold background, accent disc, dot texture, and the carrier illustration.
-- Eight curated palettes (tomato, saffron, herb, ink, plum, teal, pink, mustard) are assigned deterministically by SHA-256 of `kitchenId + "29"` so list cards and detail heroes match. The assignment distributes all eight palettes with no equal neighbours in the bundled dataset.
-- `TiffinDabbaIllustration` draws only the carrier on ink panels: list hero, paywall hero.
-- `TiffinBowlMark` is the round brand mark in the list hero, startup gate, and empty state.
-- Artwork is decorative and hidden from accessibility semantics; every fact lives in real text.
+## Screens
 
-## Screen Patterns
-
-- **Startup gate:** full-bleed ink panel, round red mark, cream wordmark, red progress indicator.
-- **List (`KitchenListScreen`):** ink hero with bottom 30 dp corners, brand row, full-width two-line headline, subtitle and 84 dp tiffin carrier; paper content area with section heading and count tag; white kitchen cards with artwork band, name, cuisine and area, rating, diet badge, distance, and red price; centered loading message; empty and error panels with large rounded-square illustration tiles and retry buttons.
-- **Detail (`KitchenDetailScreen`):** 218 dp artwork hero with ink circular back button over the status bar; overlapping sheet with diet and location row, name, cuisine, description, one three-column metric strip, inverseSurface plan status card, weekly menu table with inverseSurface today row and red Today tag, inverseSurface locked menu panel for free users, side-by-side slot tiles with inverseSurface selected state, and an inverseSurface sticky Subscribe bar.
-- **Paywall (`PaywallScreen`):** ink hero with close button, two-line headline and carrier; rounded paper sheet with benefit rows, bordered price breakdown, and inverseSurface disclosure block carrying the exact trial sentence (`testTag("paywall_disclosure")`); sticky bottom bar; processing, success, and error states share the same poster structure with distinct heroes and sheets. Entitled users are redirected before any content renders.
-
-## Motion and State
-
-- State changes use standard Material 3 ripples and progress indicators; no decorative motion competes with the price disclosure.
-- Loading, empty, error, idle, processing, success, and entitled states are explicit sealed states with live-region semantics on status panels.
-- System back is honored through the Navigation back stack and `BackHandler`; back is intentionally consumed during purchase processing.
-
-## Accessibility and Platform
-
-- Material 3 color roles resolve light and dark schemes; dark theme is designed explicitly, not inverted.
-- Touch targets are at least 48 dp; primary buttons use `heightIn(min)` so 200 percent font scale grows instead of clipping.
-- Kitchen cards expose an onClick label with the kitchen name; diet badges, ratings, slot options, cards, and disclosure have semantics or content descriptions.
-- Edge-to-edge layout with `statusBarsPadding`, `navigationBarsPadding`, and `systemBarsPadding` on every screen.
-- Debug tooling is rendered only when `BuildConfig.DEBUG` is true.
+- **Startup gate (`StartupGateScreen`):** crimson brand screen with translucent white bowl mark, wordmark, tagline, and progress indicator.
+- **Kitchen list (`KitchenListScreen`):** crimson hero header with translucent bowl mark, `Tiffin` wordmark and tagline, optional debug overflow icon in a circular frosted button, pill search bar filtering kitchens by name/cuisine/area, and a headline + circular hero food photo row that collapses while searching; neutral `#F6F6F7` feed with `Kitchens near you`, quiet count label, and photo-forward `KitchenCard`s; calm loading, empty, search-empty, and error states.
+- **Kitchen detail (`KitchenDetailScreen`):** 252 dp full-bleed food photo with top gradient scrim and circular back button; overlapping white sheet with diet badge, area and distance, name, cuisine, description, soft-tinted 3-column metric strip, green `PlanStatusCard` when entitled, clean `WeeklyMenu` with soft brand-tinted `Today` row (or calm `LockedWeeklyMenuPanel` when free), clean side-by-side `SlotPicker`, and white sticky `SubscribeBar`.
+- **Paywall (`PaywallScreen`):** dark slate-navy offer screen (`#0D1520`) modeled on the Prism reference (without the video block): banner tagline flanked by emerald lines, rotating simulated social-proof pill with centered wrapped text, `"Start your FREE trial with"` + giant emerald `₹1`, 5-star rating strip, quiet muted renewal disclosure line (`testTag("paywall_disclosure")` keeping the exact spec sentence), 4-column feature icon strip, selectable UPI apps strip with bundled logos (`upi_gpay.png`, `upi_phonepe.png`, `upi_paytm.png`, `upi_whatsapp.png`, `+10`), and elevated sticky payment bar (`GPay · Change`, emerald `Start my ₹1 trial` CTA, `100% Secure Payments`). Attempting to leave `Idle` opens a fully expanded once-per-visit Material 3 `ModalBottomSheet` (`Exclusive offer` heading, drawn `%` seal badge, `Flat ₹248 off`, 3-minute countdown timer, `Claim now`, `I don't want it`). Success keeps the centered herb-green confirmation hero, plan summary card, and `Unlocked now` feature card.
 
 ## Source Map
 
 - Tokens: `app/src/main/java/com/tiffin/app/ui/theme/`
-- Artwork and components: `app/src/main/java/com/tiffin/app/ui/components/`
+- Food photos: `app/src/main/res/drawable-nodpi/`
+- Components: `app/src/main/java/com/tiffin/app/ui/components/`
 - Screens: `app/src/main/java/com/tiffin/app/ui/list/`, `ui/detail/`, `ui/paywall/`, `ui/startup/`
-- Previews for every screen state: `app/src/main/java/com/tiffin/app/ui/previews/`
+- Previews: `app/src/main/java/com/tiffin/app/ui/previews/`

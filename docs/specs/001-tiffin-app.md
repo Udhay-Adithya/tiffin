@@ -32,7 +32,7 @@ The app is fully offline. It ships a written local dataset of 12 kitchens, has n
 
 - **NG-01:** Real payments, Play Billing, card entry, or any payment SDK. The purchase is simulated locally.
 - **NG-02:** Backend services, accounts, login, order placement, order history, or push notifications.
-- **NG-03:** Search, filters, sorting, cart, multi-item orders, or checkout beyond the trial paywall.
+- **NG-03:** Category or diet filter chips, sorting, cart, multi-item orders, or checkout beyond the trial paywall. (Local text search by kitchen name, cuisine, or area is included.)
 - **NG-04:** Network access of any kind, remote images, or network permission. The app works in airplane mode.
 - **NG-05:** Map, location permission, or live distance calculation. Area and distance come from the bundled dataset.
 - **NG-06:** Localization beyond English copy and INR formatting. Device locale and timezone affect only the named date formatting.
@@ -143,7 +143,7 @@ Timing and termination:
 
 ### 6.2 Display requirements
 
-- **FR-LIST-04:** The screen has a top bar with the app name `Tiffin` and a heading or subtitle indicating nearby home kitchens.
+- **FR-LIST-04:** The screen has a top bar with the app name `Tiffin`, a heading or subtitle indicating nearby home kitchens, and a local search bar that filters loaded kitchens by name, cuisine, or area (showing a no-matches state with `Clear search` when nothing matches).
 - **FR-LIST-05:** Each kitchen card shows name, cuisine, price formatted as `₹<price> / tiffin`, a veg or non-veg indicator that includes the words `Veg` or `Non-veg` plus a symbol and color, rating formatted to one decimal, area, and distance formatted as `<distance> km away`.
 - **FR-LIST-06:** Veg and non-veg are never communicated by color alone.
 - **FR-LIST-07:** Tapping anywhere on a card opens Detail for that kitchen. Cards are at least 48 dp tall and expose an accessible click label that includes the kitchen name.
@@ -217,7 +217,7 @@ Acceptance criteria:
 
 - **FR-PAYWALL-01:** The paywall opens only for triggers in 4.5: `launch_gate` on launches 3 and later while Free, and `subscribe_tap` on Subscribe while Free.
 - **FR-PAYWALL-02:** Origin is List for `launch_gate` and Detail for `subscribe_tap`. Dismissing or finishing purchase returns to the origin screen.
-- **FR-PAYWALL-03:** Dismissal is available in Idle through a close action, a `Not now` action, and system back. During Processing, back and close are ignored. During Success, close, `Continue`, and system back all return to origin.
+- **FR-PAYWALL-03:** In Idle, the first attempt to leave via close, `Not now`, or system back opens a fully expanded, dismissible exit-intent offer bottom sheet (`Exclusive offer`, `Flat ₹248 off`, 3-minute countdown, `Claim now`, and `I don't want it`). Selecting `I don't want it`, or dismissing via close, `Not now`, or back after the sheet has been shown once, returns to origin. During Processing, back and close are ignored. During Success, close, `Continue`, and system back all return to origin.
 - **FR-PAYWALL-04:** Trial and Paid users never see the paywall automatically, never open it from Subscribe or plan status, and are redirected away if a restored route or back stack would otherwise show it.
 
 ### 8.2 Disclosure and named date
@@ -386,7 +386,7 @@ Acceptance criteria:
 - **NFR-05 Theme and system bars:** Light and dark themes with the same warm home-kitchen identity. Edge-to-edge layout with readable system bar icon contrast and scrim protection behind controls.
 - **NFR-06 Robustness:** No crash for bad dataset, unknown kitchen id, storage read or write failure, double taps, rotation, process death, or force-stop.
 - **NFR-07 Privacy:** No personal data is collected. Analytics stays in Logcat. No secrets or keys are present in the app.
-- **NFR-08 Visual quality:** Three distinct screens with a bold food-delivery poster look: ink-black hero panels, chilli-red primary actions, warm neutral paper surfaces, saffron and herb accents, drawn steel tiffin-carrier artwork on list cards and detail heroes, default system typography with heavy display weights, crisp 1 dp borders, and clear hierarchy. Loading, empty, error, locked, trial, and paid states are visually distinct.
+- **NFR-08 Visual quality:** Three distinct screens with a clean consumer food-delivery layout: a crimson hero header with soft bottom corners, calm neutral surfaces, white photo-forward cards with locally bundled WebP food photography, default system typography with clear weight hierarchy, hairline borders, and green/red semantic accents. Loading, empty, error, locked, trial, and paid states are visually distinct.
 - **NFR-09 Verification aids:** Debug builds expose the tools in Section 13; release behavior never exposes them.
 
 Acceptance criteria:

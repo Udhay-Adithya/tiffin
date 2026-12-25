@@ -33,13 +33,13 @@ A small, honest, offline-first tiffin subscription flow: every kitchen has a rea
 - List loading takes about 400 ms in normal mode so the loading state is visible. Empty and error states have explicit retry actions.
 - Durable state lives in DataStore: launch count, trial start, paid activation, and the selected slot per kitchen.
 - Single Gradle module, Kotlin and Jetpack Compose, default system font, no remote images, no INTERNET permission.
-- Task 1 scope only. Real payments, backend, search, filters, and cart are cut.
+- Task 1 scope plus local client-side search by name, cuisine, or area. Real payments, backend, filter chips, sorting, and cart are cut.
 
 ## Brand Commitments
 
 - Use the default system font.
-- Keep the app fully offline with drawn vector artwork instead of remote food photography.
-- The interface should feel like a current consumer food-delivery app: energetic, appetising, and clearly designed, not a generic template.
+- Keep the app fully offline with locally bundled WebP food photography instead of remote network images.
+- The interface should feel like a clean, simple consumer food-delivery app: appetizing, calm to scan, and clearly crafted rather than generic or cluttered.
 
 ## Evidence on Hand
 

@@ -6,8 +6,8 @@ Android app for ordering a daily tiffin from home kitchens nearby. Free users br
 
 - **Real payment SDK and billing backend.** The brief asks for a fake ₹1 purchase that persists, so the trial and the 24-hour conversion to the ₹249 a month plan are simulated locally. A real billing integration would add SDK setup, product configuration, and server verification without changing the three-screen scope.
 - **Backend, accounts, login, and order history.** There is no backend to call and the assignment is scoped to browsing, detail, and paywall. The catalog is a bundled JSON asset and the single local user needs no account.
-- **Search, filters, sorting, and cart.** Twelve kitchens do not need discovery tooling yet. The time budget went into real loading, empty, and error states, the paywall disclosure, and lifecycle correctness instead.
-- **Remote images and network access.** Kitchen cards and detail heroes use typography, bold colour blocking, and drawn tiffin-carrier artwork instead of remote photos. This keeps every state deterministic and offline, and removes the need for the INTERNET permission.
+- **Filters, sorting, and cart.** Beyond client-side search by kitchen name, cuisine, or area, twelve kitchens do not need extra discovery controls yet. The time budget went into real loading, empty, and error states, the paywall disclosure, and lifecycle correctness instead.
+- **Remote images and network access.** Kitchen cards, detail heroes, and the hero bowl use locally bundled WebP food photographs in `res/drawable-nodpi/` instead of remote photos. This keeps every state deterministic and offline, and removes the need for the INTERNET permission.
 - **Room, Hilt, and KSP.** Durable state is four small preferences (launch count, trial start, paid activation, per-kitchen slot) and dependencies are wired once in `AppContainer`. DataStore and manual constructor injection avoid annotation processing and keep build time down.
 - **Navigation 3.** Navigation Compose 2.10.2 with type-safe serializable routes is enough for three destinations and gives predictable back stack restoration.
 - **Tablet and foldable layouts, widgets, deep links, release minification, and release signing.** The deliverable is an installable debug APK covering the three screens; these items would broaden scope without strengthening the submission.
@@ -18,7 +18,7 @@ Android app for ordering a daily tiffin from home kitchens nearby. Free users br
 
 ### Screens
 
-- **Kitchens near you (list).** Shows 12 kitchens from the bundled dataset with name, cuisine, price per tiffin, veg or non-veg badge, star rating, area, and distance. Loading shows for about 400 ms in normal mode, then resolves to content. A zero-kitchen dataset resolves to Empty. A missing or malformed dataset resolves to Error. Both states expose Retry. Tapping a card opens Detail.
+- **Kitchens near you (list).** Shows 12 kitchens from the bundled dataset with name, cuisine, price per tiffin, veg or non-veg badge, star rating, area, and distance, plus a local search bar filtering by name, cuisine, or area (with a dedicated no-matches state and Clear search action). Loading shows for about 400 ms in normal mode, then resolves to content. A zero-kitchen dataset resolves to Empty. A missing or malformed dataset resolves to Error. Both states expose Retry. Tapping a card opens Detail.
 - **Kitchen detail.** Shows the kitchen header, rating and price cards, plan status, weekly menu, delivery slot picker, and Subscribe action. Free users see a locked weekly menu card with no dishes and a locked delivery slot note. Trial and Paid users see all seven days with today highlighted and can choose Lunch (12:00 to 13:00) or Dinner (19:00 to 20:00); the choice is stored per kitchen. Unknown kitchen ids show an error with a Back to kitchens action.
 - **Paywall.** Opens automatically on the third and later cold launches while Free, and on any Subscribe tap while Free. It states in words that ₹1 is charged now and ₹249 is charged on the named date 24 hours later, with the date formatted in the device timezone and locale. Trial and Paid users never see it again.
 
@@ -118,7 +118,7 @@ Design records:
 - `constitution.md`: stack, boundaries, Kotlin rules, testing mandate
 - `docs/specs/001-tiffin-app.md`: feature specification with acceptance criteria
 - `docs/plans/001-tiffin-app-plan.md`: contracts, file map, test plan
-- `PRODUCT.md` and `DESIGN.md`: product truth and visual system (ink poster blocks, chilli-red actions, default system font, drawn tiffin artwork)
+- `PRODUCT.md` and `DESIGN.md`: product truth and visual system (crimson hero header, neutral cards, default system font, bundled WebP food photography)
 
 ## Data
 
