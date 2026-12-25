@@ -7,7 +7,11 @@
 
     <!-- List -->
     <string name="list_heading">Daily tiffin from\nkitchens nearby.</string>
-    <string name="list_subheading">Home-cooked meals from kitchens nearby.</string>
+    <string name="list_subheading">Home-cooked meals, delivered daily.</string>
+    <string name="list_search_placeholder">Search kitchens, cuisines, or areas</string>
+    <string name="list_search_clear">Clear search</string>
+    <string name="list_search_empty">No kitchens match \"%1$s\".</string>
+    <string name="list_search_empty_hint">Try a different kitchen name, cuisine, or neighbourhood.</string>
     <string name="list_kitchens_heading">Kitchens near you</string>
     <string name="list_loading">Finding kitchens near you...</string>
     <string name="list_empty">No kitchens are available right now.</string>
@@ -74,16 +78,22 @@
 
     <!-- Paywall -->
     <string name="close">Close</string>
-    <string name="paywall_title">Your first day\nfor just ₹1.</string>
-    <string name="paywall_benefit_menu">Full weekly menu at every kitchen</string>
-    <string name="paywall_benefit_slot">Choose a lunch or dinner delivery slot</string>
-    <string name="paywall_benefit_cancel">Cancel anytime before the plan starts</string>
-    <string name="paywall_step_today_label">Today</string>
-    <string name="paywall_step_today_title">₹1</string>
-    <string name="paywall_step_today_caption">Charged now</string>
-    <string name="paywall_step_later_label">From %1$s</string>
-    <string name="paywall_step_later_title">₹249/month</string>
-    <string name="paywall_step_later_caption">Then every month until you cancel</string>
+    <string name="paywall_banner">YOUR DAILY TIFFIN PLAN</string>
+    <string name="paywall_free_headline">Start your FREE trial with</string>
+    <string name="paywall_hero_price">₹1</string>
+    <string name="paywall_rating_summary">4.6 (2L+ Subscribers)</string>
+    <string name="paywall_social_proof_1">Arjun Nair from Koramangala just started a trial</string>
+    <string name="paywall_social_proof_2">Sneha Rao from Indiranagar just unlocked weekly menus</string>
+    <string name="paywall_social_proof_3">Rohan Mehta from HSR Layout just picked Lunch slot</string>
+    <string name="paywall_social_proof_4">Kavya Iyer from Jayanagar just started a trial</string>
+    <string name="paywall_feat_menu">Full Weekly\nMenu</string>
+    <string name="paywall_feat_slots">Lunch &amp; Dinner\nSlots</string>
+    <string name="paywall_feat_kitchens">12 Home\nKitchens</string>
+    <string name="paywall_feat_cancel">Cancel\nAnytime</string>
+    <string name="paywall_supports_upi">Supports all UPI apps</string>
+    <string name="paywall_upi_more">+10</string>
+    <string name="paywall_change">Change</string>
+    <string name="paywall_secure_payments" formatted="false">100% Secure Payments</string>
     <string name="paywall_start_cta">Start my ₹1 trial</string>
     <string name="paywall_processing">Starting your trial...</string>
     <string name="paywall_not_now">Not now</string>
@@ -91,6 +101,29 @@
     <string name="paywall_error">Could not start your trial. Nothing was charged. Try again.</string>
     <string name="paywall_try_again">Try again</string>
     <string name="paywall_success_title">You\'re in!</string>
+    <string name="paywall_success_subtitle">Your ₹1 trial is active.</string>
     <string name="paywall_success_body">₹1 charged now. Your ₹249/month plan starts on %1$s.</string>
+    <string name="paywall_success_status_label">Status</string>
+    <string name="paywall_success_status_value">Trial active</string>
+    <string name="paywall_success_today_label">Charged today</string>
+    <string name="paywall_success_today_value">₹1</string>
+    <string name="paywall_success_starts_label">Plan starts</string>
+    <string name="paywall_success_price_label">Recurring price</string>
+    <string name="paywall_success_price_value">₹249/month</string>
+    <string name="paywall_success_unlocked_heading">Unlocked now</string>
+    <string name="paywall_success_feature_menu_title">Full weekly menu</string>
+    <string name="paywall_success_feature_menu_body">Monday to Sunday dishes at every kitchen.</string>
+    <string name="paywall_success_feature_slot_title">Delivery slot picker</string>
+    <string name="paywall_success_feature_slot_body">Lunch (12:00 to 13:00) or Dinner (19:00 to 20:00).</string>
+    <string name="paywall_success_feature_cancel_title">24-hour trial window</string>
+    <string name="paywall_success_feature_cancel_body">Cancel anytime before the ₹249/month plan starts.</string>
     <string name="paywall_continue">Continue</string>
+
+    <!-- Paywall exit offer sheet -->
+    <string name="paywall_exit_title">Exclusive offer</string>
+    <string name="paywall_exit_discount">Flat ₹248 off</string>
+    <string name="paywall_exit_subtitle">Start your first day for ₹1 instead of ₹249.</string>
+    <string name="paywall_exit_timer">Offer expires in %1$s</string>
+    <string name="paywall_exit_claim">Claim now</string>
+    <string name="paywall_exit_decline">I don\'t want it</string>
 </resources>

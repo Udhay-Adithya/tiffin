@@ -18,50 +18,48 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.tiffin.app.R
 import com.tiffin.app.ui.components.TiffinBowlMark
-import com.tiffin.app.ui.theme.ChilliRed
-import com.tiffin.app.ui.theme.TiffinCream
-import com.tiffin.app.ui.theme.TiffinInk
-import com.tiffin.app.ui.theme.TiffinRedBright
+import com.tiffin.app.ui.theme.LocalTiffinAccents
 
 @Composable
 internal fun StartupGateScreen(modifier: Modifier = Modifier) {
+    val accents = LocalTiffinAccents.current
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(TiffinInk)
+            .background(accents.heroBackground)
             .systemBarsPadding(),
         contentAlignment = Alignment.Center,
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             TiffinBowlMark(
                 size = 76.dp,
-                containerColor = ChilliRed,
-                contentColor = TiffinCream,
+                containerColor = accents.heroControlContainer,
+                contentColor = accents.heroContent,
             )
-            Spacer(modifier = Modifier.height(18.dp))
+            Spacer(modifier = Modifier.height(16.dp))
             Text(
                 text = stringResource(R.string.app_name),
-                style = MaterialTheme.typography.displaySmall,
-                color = TiffinCream,
+                style = MaterialTheme.typography.displayMedium,
+                color = accents.heroContent,
             )
-            Spacer(modifier = Modifier.height(6.dp))
+            Spacer(modifier = Modifier.height(4.dp))
             Text(
                 text = stringResource(R.string.startup_tagline),
                 style = MaterialTheme.typography.bodyMedium,
-                color = TiffinCream.copy(alpha = 0.78f),
+                color = accents.heroMutedContent,
             )
-            Spacer(modifier = Modifier.height(30.dp))
+            Spacer(modifier = Modifier.height(28.dp))
             CircularProgressIndicator(
-                modifier = Modifier.size(26.dp),
-                color = TiffinRedBright,
-                trackColor = TiffinCream.copy(alpha = 0.18f),
+                modifier = Modifier.size(24.dp),
+                color = accents.heroContent,
+                trackColor = accents.heroContent.copy(alpha = 0.25f),
                 strokeWidth = 2.5.dp,
             )
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(10.dp))
             Text(
                 text = stringResource(R.string.startup_loading),
                 style = MaterialTheme.typography.labelMedium,
-                color = TiffinCream.copy(alpha = 0.72f),
+                color = accents.heroMutedContent,
             )
         }
     }

@@ -77,6 +77,40 @@ class PaywallScreenTest {
         assertTrue(retried)
     }
 
+    @Test
+    fun closingIdleShowsExitOfferSheetAndClaimStartsTrial() {
+        var started = false
+        var closed = false
+        setPaywallContent(
+            state = PaywallUiState.Idle(offer),
+            onStartTrial = { started = true },
+            onClose = { closed = true },
+        )
+
+        composeRule.onNodeWithContentDescription("Close").performClick()
+        composeRule.onNodeWithText("Exclusive offer").assertIsDisplayed()
+        composeRule.onNodeWithText("Flat ₹248 off").assertIsDisplayed()
+        composeRule.onNodeWithText("Offer expires in", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithText("Claim now").performClick()
+
+        assertTrue(started)
+        assertTrue(!closed)
+    }
+
+    @Test
+    fun decliningExitOfferSheetClosesPaywall() {
+        var closed = false
+        setPaywallContent(
+            state = PaywallUiState.Idle(offer),
+            onClose = { closed = true },
+        )
+
+        composeRule.onNodeWithText("Not now").performClick()
+        composeRule.onNodeWithText("I don't want it").performClick()
+
+        assertTrue(closed)
+    }
+
     private fun setPaywallContent(
         state: PaywallUiState,
         onStartTrial: () -> Unit = {},

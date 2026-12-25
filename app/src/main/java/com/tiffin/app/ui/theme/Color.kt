@@ -3,156 +3,104 @@ package com.tiffin.app.ui.theme
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
-import java.security.MessageDigest
 
-// Brand constants shared by poster blocks, artwork, and the launcher icon.
-val TiffinInk = Color(0xFF151311)
-val TiffinCream = Color(0xFFFFF4E4)
-val TiffinRedBright = Color(0xFFFF5138)
-val TiffinSaffron = Color(0xFFFFB629)
+// Brand crimson header accent (paired with white ink in light and deep header in dark).
+val TiffinBrandRed = Color(0xFFD62839)
+val TiffinBrandRedPressed = Color(0xFFC41E32)
+val TiffinBrandHeaderDark = Color(0xFF8F1626)
+val TiffinBrandSoft = Color(0xFFFFF1F3)
+val TiffinBrandOnSoft = Color(0xFF8C1322)
+val TiffinBrandStroke = Color(0xFFF6C6CC)
 
-// Light scheme tokens.
-val PaperBackground = Color(0xFFF7F4F0)
-val PaperSurface = Color(0xFFFFFFFF)
-val InkText = Color(0xFF151311)
-val MutedText = Color(0xFF5A5048)
+// Light neutral surfaces.
+val NeutralBackground = Color(0xFFF6F6F7)
+val NeutralSurface = Color(0xFFFFFFFF)
+val NeutralSurfaceSubtle = Color(0xFFF4F4F6)
+val NeutralSurfaceHigh = Color(0xFFECECEF)
+val NeutralOutline = Color(0xFFC8C8D0)
+val NeutralOutlineVariant = Color(0xFFEAEAEF)
+val NeutralInk = Color(0xFF18181B)
+val NeutralMuted = Color(0xFF5E5E66)
 
-val ChilliRed = Color(0xFFCE2B1F)
-val ChilliOn = Color(0xFFFFFFFF)
-val ChilliSoft = Color(0xFFFFDAD2)
-val ChilliOnSoft = Color(0xFF3B0A04)
-val ChilliInverse = Color(0xFFFFB1A1)
+// Light semantic accents.
+val SuccessGreen = Color(0xFF146C43)
+val SuccessContainer = Color(0xFFECFDF3)
+val SuccessOnContainer = Color(0xFF0A4D2E)
 
-val HerbGreen = Color(0xFF157A4B)
-val HerbOn = Color(0xFFFFFFFF)
-val HerbSoft = Color(0xFFCDEFD9)
-val HerbOnSoft = Color(0xFF052E1B)
+val WarmAmber = Color(0xFFB45309)
+val WarmAmberContainer = Color(0xFFFEF3C7)
+val WarmAmberOnContainer = Color(0xFF6B3200)
 
-val SaffronDeep = Color(0xFFA66A00)
-val SaffronOn = Color(0xFFFFFFFF)
-val SaffronSoft = Color(0xFFFFE3A8)
-val SaffronOnSoft = Color(0xFF2C1B00)
+val ErrorRed = Color(0xFFB42318)
+val ErrorContainer = Color(0xFFFEF3F2)
+val ErrorOnContainer = Color(0xFF7A1410)
 
-val OutlineWarm = Color(0xFF857970)
-val OutlineSoft = Color(0xFFDAD1C8)
-val ErrorRed = Color(0xFFB3261E)
-val ErrorOn = Color(0xFFFFFFFF)
-val ErrorSoft = Color(0xFFFFDAD6)
-val ErrorOnSoft = Color(0xFF410002)
+// Dark neutral surfaces.
+val NightBackground = Color(0xFF0F0F11)
+val NightSurface = Color(0xFF1A1A1E)
+val NightSurfaceSubtle = Color(0xFF232328)
+val NightSurfaceHigh = Color(0xFF2C2C32)
+val NightOutline = Color(0xFF6E6E78)
+val NightOutlineVariant = Color(0xFF2E2E35)
+val NightInk = Color(0xFFF4F4F5)
+val NightMuted = Color(0xFFA6A6B0)
 
-// Dark scheme tokens.
-val NightBackground = Color(0xFF12100E)
-val NightSurface = Color(0xFF1A1613)
-val NightSurfaceVariant = Color(0xFF2E2722)
-val NightOnBackground = Color(0xFFF6EDE4)
-val NightOnSurfaceVariant = Color(0xFFCFC2B6)
+// Dark semantic accents.
+val NightPrimary = Color(0xFFFF6B78)
+val NightOnPrimary = Color(0xFF3B080E)
+val NightPrimaryContainer = Color(0xFF3A161C)
+val NightOnPrimaryContainer = Color(0xFFFFD6DA)
 
-val NightPrimary = Color(0xFFFF8F7A)
-val NightOnPrimary = Color(0xFF4A0D05)
-val NightPrimaryContainer = Color(0xFF7A1F14)
-val NightOnPrimaryContainer = Color(0xFFFFDAD2)
-val NightInversePrimary = Color(0xFFA32215)
+val NightSecondary = Color(0xFF6EE7A8)
+val NightOnSecondary = Color(0xFF05331E)
+val NightSecondaryContainer = Color(0xFF112A1F)
+val NightOnSecondaryContainer = Color(0xFFA7F3D0)
 
-val NightSecondary = Color(0xFF8ADFB2)
-val NightOnSecondary = Color(0xFF06351F)
-val NightSecondaryContainer = Color(0xFF1B4E35)
-val NightOnSecondaryContainer = Color(0xFFC6F2D9)
+val NightTertiary = Color(0xFFFBBF24)
+val NightOnTertiary = Color(0xFF3B2400)
+val NightTertiaryContainer = Color(0xFF36280B)
+val NightOnTertiaryContainer = Color(0xFFFDE68A)
 
-val NightTertiary = Color(0xFFFFC85C)
-val NightOnTertiary = Color(0xFF3A2500)
-val NightTertiaryContainer = Color(0xFF5A3A00)
-val NightOnTertiaryContainer = Color(0xFFFFE0A6)
-
-val NightOutline = Color(0xFF9E9084)
-val NightOutlineVariant = Color(0xFF4A4038)
-val NightError = Color(0xFFFFB4AB)
-val NightOnError = Color(0xFF690005)
-val NightErrorContainer = Color(0xFF93000A)
+val NightError = Color(0xFFFF8A80)
+val NightOnError = Color(0xFF4B0905)
+val NightErrorContainer = Color(0xFF381614)
 val NightOnErrorContainer = Color(0xFFFFDAD6)
 
 @Immutable
 data class TiffinAccentColors(
+    val heroBackground: Color,
+    val heroContent: Color,
+    val heroMutedContent: Color,
+    val heroControlContainer: Color,
     val veg: Color,
     val nonVeg: Color,
     val star: Color,
+    val selectedSurface: Color,
+    val selectedBorder: Color,
 )
 
 val LightAccents = TiffinAccentColors(
-    veg = Color(0xFF146C43),
-    nonVeg = Color(0xFFA62B20),
+    heroBackground = TiffinBrandRed,
+    heroContent = Color(0xFFFFFFFF),
+    heroMutedContent = Color(0xFFFDE8EB),
+    heroControlContainer = Color(0x33FFFFFF),
+    veg = Color(0xFF157347),
+    nonVeg = Color(0xFFB42318),
     star = Color(0xFFB45309),
+    selectedSurface = TiffinBrandSoft,
+    selectedBorder = TiffinBrandRed,
 )
 
 val DarkAccents = TiffinAccentColors(
-    veg = Color(0xFF8ADFB2),
-    nonVeg = Color(0xFFFFB0A4),
-    star = Color(0xFFFFC24B),
+    heroBackground = TiffinBrandHeaderDark,
+    heroContent = Color(0xFFF9F4F5),
+    heroMutedContent = Color(0xFFE8C8CD),
+    heroControlContainer = Color(0x2EFFFFFF),
+    veg = Color(0xFF6EE7A8),
+    nonVeg = Color(0xFFFF8A80),
+    star = Color(0xFFFBBF24),
+    selectedSurface = NightPrimaryContainer,
+    selectedBorder = NightPrimary,
 )
 
 val LocalTiffinAccents = staticCompositionLocalOf { LightAccents }
-
-@Immutable
-data class TiffinArtworkPalette(
-    val background: Color,
-    val foreground: Color,
-    val accent: Color,
-    val detail: Color,
-)
-
-val KitchenArtworkPalettes: List<TiffinArtworkPalette> = listOf(
-    TiffinArtworkPalette(
-        background = Color(0xFFD92D20),
-        foreground = TiffinCream,
-        accent = TiffinSaffron,
-        detail = TiffinInk,
-    ),
-    TiffinArtworkPalette(
-        background = Color(0xFFFFB629),
-        foreground = TiffinInk,
-        accent = ChilliRed,
-        detail = TiffinCream,
-    ),
-    TiffinArtworkPalette(
-        background = Color(0xFF176B45),
-        foreground = TiffinCream,
-        accent = TiffinSaffron,
-        detail = TiffinInk,
-    ),
-    TiffinArtworkPalette(
-        background = TiffinInk,
-        foreground = TiffinCream,
-        accent = TiffinRedBright,
-        detail = TiffinSaffron,
-    ),
-    TiffinArtworkPalette(
-        background = Color(0xFF7A2146),
-        foreground = TiffinCream,
-        accent = TiffinSaffron,
-        detail = Color(0xFFFF9EBE),
-    ),
-    TiffinArtworkPalette(
-        background = Color(0xFF0D666A),
-        foreground = TiffinCream,
-        accent = TiffinSaffron,
-        detail = TiffinInk,
-    ),
-    TiffinArtworkPalette(
-        background = Color(0xFFF04E8A),
-        foreground = TiffinInk,
-        accent = TiffinCream,
-        detail = ChilliRed,
-    ),
-    TiffinArtworkPalette(
-        background = Color(0xFFE6A100),
-        foreground = TiffinInk,
-        accent = ChilliRed,
-        detail = TiffinCream,
-    ),
-)
-
-fun artworkPaletteFor(kitchenId: String): TiffinArtworkPalette {
-    val digest = MessageDigest.getInstance("SHA-256")
-        .digest("${kitchenId}29".toByteArray(Charsets.UTF_8))
-    val index = (digest[0].toInt() and 0xFF) % KitchenArtworkPalettes.size
-    return KitchenArtworkPalettes[index]
-}

@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
@@ -41,7 +42,7 @@ internal fun StatePanel(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 28.dp, vertical = 36.dp)
+            .padding(horizontal = 28.dp, vertical = 40.dp)
             .semantics { liveRegion = LiveRegionMode.Polite },
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -55,7 +56,7 @@ internal fun StatePanel(
             color = MaterialTheme.colorScheme.onBackground,
             textAlign = TextAlign.Center,
         )
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(6.dp))
         Text(
             text = message,
             style = MaterialTheme.typography.bodyMedium,
@@ -66,8 +67,8 @@ internal fun StatePanel(
             Spacer(modifier = Modifier.height(22.dp))
             Button(
                 onClick = onAction,
-                shape = RoundedCornerShape(14.dp),
-                modifier = Modifier.heightIn(min = 50.dp),
+                shape = RoundedCornerShape(12.dp),
+                modifier = Modifier.heightIn(min = 48.dp),
             ) {
                 Text(
                     text = actionLabel,
@@ -84,8 +85,8 @@ internal fun AccentIconBadge(
     modifier: Modifier = Modifier,
     tint: Color = MaterialTheme.colorScheme.primary,
     containerColor: Color = MaterialTheme.colorScheme.primaryContainer,
-    size: Dp = 56.dp,
-    shape: Shape = RoundedCornerShape(18.dp),
+    size: Dp = 52.dp,
+    shape: Shape = CircleShape,
 ) {
     Box(
         modifier = modifier
@@ -115,7 +116,7 @@ internal fun SectionHeading(
             color = MaterialTheme.colorScheme.onBackground,
         )
         if (subtitle != null) {
-            Spacer(modifier = Modifier.height(3.dp))
+            Spacer(modifier = Modifier.height(2.dp))
             Text(
                 text = subtitle,
                 style = MaterialTheme.typography.bodyMedium,

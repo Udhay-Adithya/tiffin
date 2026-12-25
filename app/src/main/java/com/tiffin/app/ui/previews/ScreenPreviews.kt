@@ -12,6 +12,7 @@ import com.tiffin.app.ui.detail.KitchenDetailScreen
 import com.tiffin.app.ui.detail.KitchenDetailUiState
 import com.tiffin.app.ui.list.KitchenListScreen
 import com.tiffin.app.ui.list.KitchenListUiState
+import com.tiffin.app.ui.paywall.ExitOfferSheetContent
 import com.tiffin.app.ui.paywall.PaywallScreen
 import com.tiffin.app.ui.paywall.PaywallUiState
 import com.tiffin.app.ui.startup.StartupGateScreen
@@ -65,6 +66,23 @@ private fun ListContentPreview() {
             debugScenario = LoadScenario.NORMAL,
             onDebugScenarioChange = {},
             onResetOnboarding = {},
+        )
+    }
+}
+
+@Preview(name = "List Search Empty", showBackground = true, widthDp = 390, heightDp = 844)
+@Composable
+private fun ListSearchEmptyPreview() {
+    TiffinTheme {
+        KitchenListScreen(
+            state = KitchenListUiState.Content(emptyList()),
+            onRetry = {},
+            onKitchenClick = {},
+            isDebugBuild = false,
+            debugScenario = LoadScenario.NORMAL,
+            onDebugScenarioChange = {},
+            onResetOnboarding = {},
+            searchQuery = "pizza",
         )
     }
 }
@@ -224,6 +242,13 @@ private fun PaywallProcessingPreview() {
 }
 
 @Preview(name = "Paywall Success", showBackground = true, widthDp = 390, heightDp = 844)
+@Preview(
+    name = "Paywall Success Dark",
+    showBackground = true,
+    widthDp = 390,
+    heightDp = 844,
+    uiMode = Configuration.UI_MODE_NIGHT_YES,
+)
 @Composable
 private fun PaywallSuccessPreview() {
     TiffinTheme {
@@ -235,6 +260,24 @@ private fun PaywallSuccessPreview() {
             onStartTrial = {},
             onRetry = {},
             onClose = {},
+        )
+    }
+}
+
+@Preview(name = "Paywall Exit Offer", showBackground = true, widthDp = 390)
+@Preview(
+    name = "Paywall Exit Offer Dark",
+    showBackground = true,
+    widthDp = 390,
+    uiMode = Configuration.UI_MODE_NIGHT_YES,
+)
+@Composable
+private fun PaywallExitOfferPreview() {
+    TiffinTheme {
+        ExitOfferSheetContent(
+            remainingSeconds = 179,
+            onClaim = {},
+            onDecline = {},
         )
     }
 }

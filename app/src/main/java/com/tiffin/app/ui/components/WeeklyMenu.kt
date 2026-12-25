@@ -29,29 +29,30 @@ internal fun WeeklyMenu(
     today: Weekday,
     modifier: Modifier = Modifier,
 ) {
-    val shape = RoundedCornerShape(24.dp)
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = shape,
+        shape = RoundedCornerShape(16.dp),
         color = MaterialTheme.colorScheme.surface,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
         Column {
             menu.forEachIndexed { index, menuDay ->
-                if (index > 0) {
+                val isToday = menuDay.day == today
+                val previousWasToday = index > 0 && menu[index - 1].day == today
+                if (index > 0 && !isToday && !previousWasToday) {
                     HorizontalDivider(
                         modifier = Modifier.padding(horizontal = 16.dp),
                         color = MaterialTheme.colorScheme.outlineVariant,
                     )
                 }
-                val isToday = menuDay.day == today
-                val contentColor = if (isToday) {
-                    MaterialTheme.colorScheme.inverseOnSurface
+
+                val dayColor = if (isToday) {
+                    MaterialTheme.colorScheme.onPrimaryContainer
                 } else {
                     MaterialTheme.colorScheme.onSurface
                 }
                 val dishColor = if (isToday) {
-                    MaterialTheme.colorScheme.inverseOnSurface.copy(alpha = 0.82f)
+                    MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f)
                 } else {
                     MaterialTheme.colorScheme.onSurfaceVariant
                 }
@@ -61,7 +62,7 @@ internal fun WeeklyMenu(
                         .fillMaxWidth()
                         .background(
                             color = if (isToday) {
-                                MaterialTheme.colorScheme.inverseSurface
+                                MaterialTheme.colorScheme.primaryContainer
                             } else {
                                 MaterialTheme.colorScheme.surface
                             },
@@ -71,8 +72,8 @@ internal fun WeeklyMenu(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
                             text = stringResource(menuDay.day.labelRes()),
-                            style = MaterialTheme.typography.titleMedium,
-                            color = contentColor,
+                            style = MaterialTheme.typography.titleSmall,
+                            color = dayColor,
                         )
                         if (isToday) {
                             Spacer(modifier = Modifier.width(8.dp))
@@ -84,12 +85,12 @@ internal fun WeeklyMenu(
                                     text = stringResource(R.string.today),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.onPrimary,
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                                    modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
                                 )
                             }
                         }
                     }
-                    Spacer(modifier = Modifier.height(5.dp))
+                    Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text = menuDay.dishes.joinToString(separator = " · "),
                         style = MaterialTheme.typography.bodyMedium,

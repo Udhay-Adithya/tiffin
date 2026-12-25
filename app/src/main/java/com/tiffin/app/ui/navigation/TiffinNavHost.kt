@@ -61,6 +61,7 @@ internal fun TiffinNavHost(
         composable<KitchenListRoute> {
             val viewModel: KitchenListViewModel = viewModel(factory = KitchenListViewModel.factory(container))
             val state by viewModel.state.collectAsStateWithLifecycle()
+            val searchQuery by viewModel.searchQuery.collectAsStateWithLifecycle()
             val debugScenario by viewModel.debugScenario.collectAsStateWithLifecycle()
             KitchenListScreen(
                 state = state,
@@ -74,6 +75,8 @@ internal fun TiffinNavHost(
                 debugScenario = debugScenario,
                 onDebugScenarioChange = viewModel::setDebugScenario,
                 onResetOnboarding = viewModel::resetOnboarding,
+                searchQuery = searchQuery,
+                onSearchQueryChange = viewModel::onSearchQueryChange,
             )
         }
 

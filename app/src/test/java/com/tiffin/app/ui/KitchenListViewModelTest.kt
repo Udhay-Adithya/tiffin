@@ -134,6 +134,43 @@ class KitchenListViewModelTest {
     }
 
     @Test
+    fun `search filters kitchens by name cuisine and area and clears back to full list`() = runTest {
+        val south = sampleKitchens(1).first().copy(
+            id = "madras-tiffin-room",
+            name = "Madras Tiffin Room",
+            cuisine = "South Indian",
+            area = "Indiranagar",
+        )
+        val north = sampleKitchens(1).first().copy(
+            id = "annapurna-rasoi",
+            name = "Annapurna Rasoi",
+            cuisine = "North Indian",
+            area = "Koramangala",
+        )
+        val repository = FakeKitchenRepository(
+            catalogResult = KitchenCatalogResult.Loaded(listOf(south, north)),
+        )
+        val viewModel = createViewModel(repository)
+        advanceUntilIdle()
+
+        viewModel.onSearchQueryChange("madras")
+        assertEquals("madras", viewModel.searchQuery.value)
+        assertEquals(KitchenListUiState.Content(listOf(south)), viewModel.state.value)
+
+        viewModel.onSearchQueryChange("NORTH")
+        assertEquals(KitchenListUiState.Content(listOf(north)), viewModel.state.value)
+
+        viewModel.onSearchQueryChange("indiranagar")
+        assertEquals(KitchenListUiState.Content(listOf(south)), viewModel.state.value)
+
+        viewModel.onSearchQueryChange("nonexistent")
+        assertEquals(KitchenListUiState.Content(emptyList()), viewModel.state.value)
+
+        viewModel.onSearchQueryChange("")
+        assertEquals(KitchenListUiState.Content(listOf(south, north)), viewModel.state.value)
+    }
+
+    @Test
     fun `reset onboarding delegates to debug controls`() = runTest {
         val debugControls = FakeDebugControls()
         val repository = FakeKitchenRepository(

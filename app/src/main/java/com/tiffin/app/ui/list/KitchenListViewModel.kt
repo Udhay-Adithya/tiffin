@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.tiffin.app.di.AppContainer
+import com.tiffin.app.domain.model.Kitchen
 import com.tiffin.app.domain.model.KitchenCatalogResult
 import com.tiffin.app.domain.model.LoadScenario
 import com.tiffin.app.domain.repository.DebugControls
@@ -24,8 +25,12 @@ class KitchenListViewModel(
     private val _state = MutableStateFlow<KitchenListUiState>(KitchenListUiState.Loading)
     val state: StateFlow<KitchenListUiState> = _state.asStateFlow()
 
+    private val _searchQuery = MutableStateFlow("")
+    val searchQuery: StateFlow<String> = _searchQuery.asStateFlow()
+
     val debugScenario: StateFlow<LoadScenario> = debugControls.loadScenario
 
+    private var allKitchens: List<Kitchen> = emptyList()
     private var loadJob: Job? = null
 
     init {
@@ -34,6 +39,13 @@ class KitchenListViewModel(
 
     fun retry() {
         load()
+    }
+
+    fun onSearchQueryChange(query: String) {
+        _searchQuery.value = query
+        if (_state.value is KitchenListUiState.Content) {
+            _state.value = KitchenListUiState.Content(filterKitchens(allKitchens, query))
+        }
     }
 
     fun setDebugScenario(scenario: LoadScenario) {
@@ -54,10 +66,31 @@ class KitchenListViewModel(
         loadJob = viewModelScope.launch {
             _state.value = KitchenListUiState.Loading
             _state.value = when (val result = getKitchens()) {
-                is KitchenCatalogResult.Loaded -> KitchenListUiState.Content(result.kitchens)
-                KitchenCatalogResult.Empty -> KitchenListUiState.Empty
-                is KitchenCatalogResult.Failed -> KitchenListUiState.Error
+                is KitchenCatalogResult.Loaded -> {
+                    allKitchens = result.kitchens
+                    KitchenListUiState.Content(filterKitchens(result.kitchens, _searchQuery.value))
+                }
+
+                KitchenCatalogResult.Empty -> {
+                    allKitchens = emptyList()
+                    KitchenListUiState.Empty
+                }
+
+                is KitchenCatalogResult.Failed -> {
+                    allKitchens = emptyList()
+                    KitchenListUiState.Error
+                }
             }
+        }
+    }
+
+    private fun filterKitchens(kitchens: List<Kitchen>, query: String): List<Kitchen> {
+        val trimmed = query.trim()
+        if (trimmed.isEmpty()) return kitchens
+        return kitchens.filter { kitchen ->
+            kitchen.name.contains(trimmed, ignoreCase = true) ||
+                kitchen.cuisine.contains(trimmed, ignoreCase = true) ||
+                kitchen.area.contains(trimmed, ignoreCase = true)
         }
     }
 

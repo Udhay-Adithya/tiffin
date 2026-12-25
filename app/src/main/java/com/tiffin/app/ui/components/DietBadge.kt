@@ -5,7 +5,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
@@ -34,21 +33,18 @@ internal fun DietBadge(
     val contentColor = if (isVeg) accents.veg else accents.nonVeg
 
     Row(
-        modifier = modifier
-            .border(width = 1.25.dp, color = contentColor, shape = RoundedCornerShape(6.dp))
-            .padding(horizontal = 7.dp, vertical = 3.dp)
-            .clearAndSetSemantics { contentDescription = label },
+        modifier = modifier.clearAndSetSemantics { contentDescription = label },
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
             modifier = Modifier
-                .size(11.dp)
-                .border(width = 1.4.dp, color = contentColor, shape = RoundedCornerShape(2.dp)),
+                .size(13.dp)
+                .border(width = 1.4.dp, color = contentColor, shape = RoundedCornerShape(3.dp)),
             contentAlignment = Alignment.Center,
         ) {
             Box(
                 modifier = Modifier
-                    .size(5.dp)
+                    .size(6.dp)
                     .background(color = contentColor, shape = CircleShape),
             )
         }

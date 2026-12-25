@@ -1,6 +1,7 @@
 package com.tiffin.app.ui.components
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -9,9 +10,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
@@ -28,6 +29,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.tiffin.app.R
 import com.tiffin.app.domain.model.DeliverySlot
+import com.tiffin.app.ui.theme.LocalTiffinAccents
 
 @Composable
 internal fun SlotPicker(
@@ -66,9 +68,12 @@ private fun SlotOption(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val shape = RoundedCornerShape(18.dp)
+    val accents = LocalTiffinAccents.current
+    val shape = RoundedCornerShape(14.dp)
+
     Surface(
         modifier = modifier
+            .heightIn(min = 72.dp)
             .clip(shape)
             .selectable(
                 selected = selected,
@@ -77,19 +82,14 @@ private fun SlotOption(
             ),
         shape = shape,
         color = if (selected) {
-            MaterialTheme.colorScheme.inverseSurface
+            accents.selectedSurface
         } else {
             MaterialTheme.colorScheme.surface
         },
-        contentColor = if (selected) {
-            MaterialTheme.colorScheme.inverseOnSurface
-        } else {
-            MaterialTheme.colorScheme.onSurface
-        },
         border = BorderStroke(
-            width = 1.dp,
+            width = if (selected) 1.5.dp else 1.dp,
             color = if (selected) {
-                MaterialTheme.colorScheme.inverseSurface
+                accents.selectedBorder
             } else {
                 MaterialTheme.colorScheme.outlineVariant
             },
@@ -100,16 +100,21 @@ private fun SlotOption(
                 Text(
                     text = label,
                     style = MaterialTheme.typography.titleMedium,
+                    color = if (selected) {
+                        MaterialTheme.colorScheme.onPrimaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.onSurface
+                    },
                 )
                 Spacer(modifier = Modifier.weight(1f))
                 RadioMark(selected = selected)
             }
-            Spacer(modifier = Modifier.height(6.dp))
+            Spacer(modifier = Modifier.height(4.dp))
             Text(
                 text = window,
-                style = MaterialTheme.typography.bodySmall,
+                style = MaterialTheme.typography.bodySmall.copy(fontFeatureSettings = "tnum"),
                 color = if (selected) {
-                    MaterialTheme.colorScheme.inverseOnSurface.copy(alpha = 0.82f)
+                    MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f)
                 } else {
                     MaterialTheme.colorScheme.onSurfaceVariant
                 },
@@ -120,23 +125,22 @@ private fun SlotOption(
 
 @Composable
 private fun RadioMark(selected: Boolean) {
-    val outerColor = if (selected) {
-        MaterialTheme.colorScheme.inversePrimary
+    val color = if (selected) {
+        MaterialTheme.colorScheme.primary
     } else {
         MaterialTheme.colorScheme.outline
     }
     Box(
         modifier = Modifier
             .size(20.dp)
-            .border(width = 1.8.dp, color = outerColor, shape = CircleShape),
+            .border(width = 1.8.dp, color = color, shape = CircleShape),
         contentAlignment = Alignment.Center,
     ) {
         if (selected) {
             Box(
                 modifier = Modifier
-                    .size(9.dp)
-                    .clip(CircleShape)
-                    .border(width = 4.5.dp, color = outerColor, shape = CircleShape),
+                    .size(10.dp)
+                    .background(color = color, shape = CircleShape),
             )
         }
     }
