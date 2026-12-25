@@ -14,6 +14,159 @@ Android app for ordering a daily tiffin from home kitchens nearby. Free users br
 - **Localisation beyond English copy and INR formatting.** Device locale and timezone affect only the named date, as specified.
 - **Analytics transport.** The brief asks for a single interface and a Logcat implementation, so there is no third-party analytics SDK.
 
+## Task 2: Fix what the agent wrote
+
+Four separate problems in the snippet:
+
+1. **Network I/O runs on the main thread.** `URL(...).readText()` is called inside `LaunchedEffect`, which dispatches on Main. The blocking socket read throws `NetworkOnMainThreadException` or freezes frames, so the list never loads and the screen can crash. Move the call into a repository on `Dispatchers.IO`.
+2. **A live secret key is hardcoded in the client.** `sk_live_9f2c41ab` ships inside the APK, is readable after decompilation or from the request URL, and can be lifted by anyone who installs the app. Anyone can spend the account quota, so this is the problem that gets the company the bill. Rotate the key, remove it from the app, and call a backend proxy that holds it; a new hardcoded key in `BuildConfig` is not a fix.
+3. **`items` is not Compose state.** A local `mutableListOf` is recreated on every recomposition, `addAll` never notifies Compose, and `LaunchedEffect(items)` keys on a changing list, so the block can restart and the list stays empty or resets on rotation. This is the one-star review: users see a blank or flickering kitchen list. Hold the list in a `StateFlow` owned by a ViewModel and render it from an exhaustive UI state.
+4. **No loading, empty, or error handling.** There is no `try`/`catch`, no HTTP status check (`readText()` happily returns a 401 or 500 body), no timeout, no retry, and no empty state. Any network or JSON failure crashes the coroutine or leaves a dead screen, and the snippet also assumes the `INTERNET` permission exists. Return a typed result from the repository and render explicit Loading, Empty, Error with Retry, and Content states.
+
+### Corrected version
+
+```kotlin
+sealed interface KitchenListUiState {
+    data object Loading : KitchenListUiState
+    data class Content(val kitchens: List<Kitchen>) : KitchenListUiState
+    data object Empty : KitchenListUiState
+    data class Error(val message: String) : KitchenListUiState
+}
+
+interface KitchenApi {
+    // Retrofit or Ktor implementation. The base URL is public; any live API key stays on the backend.
+    suspend fun getKitchens(): List<Kitchen>
+}
+
+interface KitchenRepository {
+    suspend fun loadKitchens(): Result<List<Kitchen>>
+}
+
+class NetworkKitchenRepository(
+    private val api: KitchenApi,
+) : KitchenRepository {
+    override suspend fun loadKitchens(): Result<List<Kitchen>> = withContext(Dispatchers.IO) {
+        try {
+            Result.success(api.getKitchens())
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+}
+
+class KitchenViewModel(
+    private val repository: KitchenRepository,
+) : ViewModel() {
+    private val _state = MutableStateFlow<KitchenListUiState>(KitchenListUiState.Loading)
+    val state: StateFlow<KitchenListUiState> = _state.asStateFlow()
+
+    private var loadJob: Job? = null
+
+    init {
+        load()
+    }
+
+    fun load() {
+        if (loadJob?.isActive == true) return
+        loadJob = viewModelScope.launch {
+            _state.value = KitchenListUiState.Loading
+            _state.value = repository.loadKitchens().fold(
+                onSuccess = { kitchens ->
+                    if (kitchens.isEmpty()) {
+                        KitchenListUiState.Empty
+                    } else {
+                        KitchenListUiState.Content(kitchens)
+                    }
+                },
+                onFailure = {
+                    KitchenListUiState.Error("Could not load kitchens. Check your connection and try again.")
+                },
+            )
+        }
+    }
+}
+
+@Composable
+fun KitchenList(
+    viewModel: KitchenViewModel,
+    modifier: Modifier = Modifier,
+) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+
+    when (val current = state) {
+        KitchenListUiState.Loading -> Box(
+            modifier = modifier.fillMaxSize(),
+            contentAlignment = Alignment.Center,
+        ) {
+            CircularProgressIndicator()
+        }
+
+        KitchenListUiState.Empty -> Box(
+            modifier = modifier.fillMaxSize(),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text("No kitchens are available right now.")
+        }
+
+        is KitchenListUiState.Error -> Column(
+            modifier = modifier
+                .fillMaxSize()
+                .padding(24.dp),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Text(current.message)
+            Spacer(Modifier.height(12.dp))
+            Button(onClick = viewModel::load) {
+                Text("Retry")
+            }
+        }
+
+        is KitchenListUiState.Content -> LazyColumn(
+            modifier = modifier.fillMaxSize(),
+            contentPadding = PaddingValues(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            items(
+                items = current.kitchens,
+                key = { kitchen -> kitchen.id },
+            ) { kitchen ->
+                KitchenRow(kitchen)
+            }
+        }
+    }
+}
+```
+
+The corrected version keeps the secret on the server, moves I/O off Main with `Dispatchers.IO`, lets the ViewModel survive recomposition and rotation, collects state with `collectAsStateWithLifecycle()`, renders exhaustive Loading, Empty, Error, and Content states with single-flight Retry, and gives `LazyColumn` stable keys. If the client really calls the network directly, declare `android.permission.INTERNET`, use HTTPS, and rotate the exposed key before anything else.
+
+## Task 3: Release note
+
+### What I would test by hand before pressing publish
+
+- **Devices:** Pixel 8 on Android 16 (API 36), a Samsung Galaxy A-series on One UI (Android 15), and a low-end Android Go phone on API 24 as the minSdk floor. Include dark theme, 200 percent font scale, and one non-IST timezone with a 12-hour clock.
+- **Launch and paywall:** fresh install opens the list on launches 1 and 2 with no paywall; launch 3 opens the paywall on top of the list; `Not now` dismisses it; `Subscribe` from Detail opens it; force-stop and relaunch on launch 4 reopens it while Free.
+- **Trial terms and purchase:** exact ₹1 now and ₹249 on the named date wording, Processing locks out back and close, Success shows the persisted date, Error retries, and no paywall ever opens again for Trial or Paid. Remove demo social proof, countdowns, discount badges, and UPI marks before release, or wire them to real billing and real data.
+- **Entitlement:** purchase persists before Success; weekly menu and Lunch/Dinner slots unlock only for Trial or Paid; the selected slot survives rotation, process death, and force-stop; trial converts to Paid after 24 hours and does not revert when the clock moves back.
+- **Lifecycle and states:** rotate List, Detail, and every Paywall state; background and kill the process with `adb shell am kill com.tiffin.app`, then reopen from recents; check scroll, back stack, and duplicate analytics. Check airplane mode, empty and error load scenarios, slow load, search with no matches and Clear search, and double taps on card, Subscribe, Retry, and Start trial.
+- **Analytics:** `adb logcat -s TiffinAnalytics` for `app_opened`, `kitchen_detail_viewed`, `paywall_shown`, and `purchase_completed`, including launch numbers, triggers, ISO trial end instants, and no duplicate events on rotation.
+
+### The one thing most likely to break in production, and how I would find out without a user telling me
+
+Billing and entitlement drift. Once the simulated purchase becomes Play Billing or a UPI autopay mandate, the ₹1 trial can succeed on the phone while the ₹249 subscription fails to activate, or the server can charge on day two while the app still shows Trial. A server-side reconciliation job would compare Play/UPI events with stored entitlements and flag stale trials or paid-without-charge accounts. I would also alert on a drop in the `paywall_shown -> purchase_completed -> trial_to_paid` funnel, a spike in purchase errors, refunds, or chargebacks, crash and ANR regressions in Play Vitals, and a synthetic canary account that runs trial, conversion, and cancellation every hour.
+
+### If it breaks at 11pm, what is the rollback
+
+Halt the staged rollout in Play Console (5 to 20 to 100 percent) so new installs stay on the previous version. Flip a server-side kill switch to stop paywall auto-open and new trial purchases, and fall back to the last confirmed entitlement for affected accounts. If billing is charging wrongly, deactivate the trial product and refund or reconcile the affected orders. If the client must change, ship a hotfix AAB with an incremented versionCode and request expedited review; otherwise roll back the server flag and post a short incident note.
+
+### The next three things I would build, in order
+
+1. Real subscription billing with server-side receipt validation, Play RTDN and UPI webhook handling, and a single source of truth for entitlement.
+2. The daily ordering flow: delivery address, kitchen cutoff time, slot capacity, pause or skip a day, and live order status.
+3. Accounts with order history and one useful notification when the tiffin is out for delivery or the plan is about to renew.
+
 ## What the app does
 
 ### Screens
