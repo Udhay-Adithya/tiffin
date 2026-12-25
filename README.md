@@ -167,6 +167,56 @@ Halt the staged rollout in Play Console (5 to 20 to 100 percent) so new installs
 2. The daily ordering flow: delivery address, kitchen cutoff time, slot capacity, pause or skip a day, and live order status.
 3. Accounts with order history and one useful notification when the tiffin is out for delivery or the plan is about to renew.
 
+## Task 4: How I used AI
+
+### Tools and share of code
+
+- **OpenCode agent:** wrote the core app under my direction: the constitution, feature spec, technical plan, Kotlin domain and data layers, ViewModels, Compose screens, unit tests, and build setup. The agent also ran the Gradle builds and test suites after each slice.
+- **A second AI coding tool:** helped with the final photo-led UI redesign, including the local search, bundled food photography, and the expanded paywall flow.
+- **My share:** product decisions, the clarification questions, reviewing diffs and generated code, the spec and visual direction, device QA, and final visual polish. Rough estimate: AI wrote about 90 percent of the final code; the remaining 10 percent is my direction, visual adjustments, fixes, and verification.
+- **Guardrail:** commits follow Conventional Commits, land on branches first, and every completed slice was checked with `./gradlew :app:testDebugUnitTest` and `./gradlew :app:assembleDebug`.
+
+### Single best prompt, pasted as sent
+
+The best prompt was the spec-driven setup prompt, with the SOLID guardrail added in the same round. The wording is unchanged from what I sent, apart from one em dash replaced with a colon to match the repository's writing rule.
+
+```text
+For now lets only focus on Task 1 the tiffin app,
+
+We are already in the tiffin directory which is empty for now. We need to initilize the project and also git.
+
+We will follow a spec driven development approach.
+
+Lets create a constitution.md,
+Tech Stack & Architecture. Specify Kotlin version, Coroutines/Flow patterns, DI framework, and layer boundaries (e.g., Domain layer must have zero Android/framework imports).
+Idiomatic Kotlin Rules. Ex: Explicitly ban Java-isms: require when expressions, sealed interfaces for UI/domain states, immutable data class models, and expression bodies where appropriate.
+Testing Mandate. Require unit tests to be written and verified before marking a task complete
+
+Draft the Feature Spec (/specify)
+Before touching any .kt files, generate a feature specification (e.g., docs/specs/001-offline-sync.md) focused strictly on the what and why
+User Scenarios & Acceptance Criteria. Define exact inputs, outputs, and state transitions.
+Edge Cases. Specify offline behavior, empty states, concurrency conflicts, and error mapping.
+
+Create a Technical Plan (/plan)(to be done once the spec is approved)
+Using the approved spec and your constitution.md to map out the Kotlin implementation
+Signatures & Contracts. Define repository interfaces, UseCase signatures, DTOs, and Compose state models upfront.
+Dependency & Module Impact. List exact Gradle modules and files to create or modify.
+
+Also if you have targeted questions to resolve ambiguities before planning, clarify them with me
+
+Make sure we are adhering to SOLID and Clean Architecture principles. If we already do you can start implementing it.
+
+Don't create any android emulator now i will connect my physical device through wireless debugging when required. Also strictly follow git conventional commits. Look at my global CLAUDE.md to know how to make commits and how to write commit messages
+```
+
+### One thing the agent got wrong in this build
+
+The named-date formatter. The first version used `DateTimeFormatter.ofPattern("EEE, d MMM yyyy 'at' h:mm a z", locale)` directly. The unit test for the spec example failed on the first test run: on JDK 25 with CLDR and `en-IN`, the formatter produced lowercase `pm` and the month abbreviation `Sept`, while the paywall disclosure test expected `PM` and a three-letter month. I caught it by running `./gradlew :app:testDebugUnitTest` before calling the slice done and reading the exact expected-versus-actual failure. The fix replaced the pattern with `DateTimeFormatterBuilder`, added an explicit `AM`/`PM` lookup map and a short zone name, kept `ZoneId` and `Locale` injected for tests, and reran the full suite until all tests passed.
+
+### One thing I wrote by hand because directing an agent was slower
+
+Device QA and visual polish. I installed the debug APK on a physical Android device, walked the launch gate, paywall, purchase, search, rotation, process-death, and force-stop flows, and made the final visual adjustments myself. Describing every device observation back to an agent and waiting for another build would have been slower than reproducing the issues and tuning the screens directly. No emulator was used.
+
 ## What the app does
 
 ### Screens
