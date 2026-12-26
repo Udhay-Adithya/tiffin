@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 108 108" role="img" aria-label="Tiffin logo">
+  <rect width="108" height="108" rx="26" fill="#D62839"/>
+  <path fill="#FFF4E4" d="M32,54 L76,54 C76,68 66.5,78 54,78 C41.5,78 32,68 32,54 Z"/>
+  <path fill="#FFF4E4" d="M28,50 C28,47.8 29.8,46 32,46 L76,46 C78.2,46 80,47.8 80,50 C80,52.2 78.2,54 76,54 L32,54 C29.8,54 28,52.2 28,50 Z"/>
+  <path fill="none" stroke="#FFF4E4" stroke-width="3" stroke-linecap="round" d="M44,40 C42,36 46,34 44,29"/>
+  <path fill="none" stroke="#FFF4E4" stroke-width="3" stroke-linecap="round" d="M54,40 C52,36 56,34 54,29"/>
+  <path fill="none" stroke="#FFF4E4" stroke-width="3" stroke-linecap="round" d="M64,40 C62,36 66,34 64,29"/>
+</svg>
