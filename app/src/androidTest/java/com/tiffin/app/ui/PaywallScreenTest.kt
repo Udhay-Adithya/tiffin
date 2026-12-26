@@ -1,8 +1,10 @@
 package com.tiffin.app.ui
 
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -62,7 +64,9 @@ class PaywallScreenTest {
         )
 
         composeRule.onNodeWithText("You're in!").assertIsDisplayed()
-        composeRule.onNodeWithText(namedDate, substring = true).assertIsDisplayed()
+        val dateNodes = composeRule.onAllNodesWithText(namedDate, substring = true)
+        dateNodes.assertCountEquals(2)
+        dateNodes[0].assertIsDisplayed()
         composeRule.onNodeWithText("Continue").performClick()
         assertTrue(closed)
     }

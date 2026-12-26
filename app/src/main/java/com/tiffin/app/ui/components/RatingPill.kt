@@ -16,8 +16,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.tiffin.app.R
 import com.tiffin.app.domain.policy.KitchenFormatting
@@ -33,7 +33,7 @@ internal fun RatingPill(
     val description = stringResource(R.string.rating_out_of_five, formatted)
 
     Surface(
-        modifier = modifier.clearAndSetSemantics { contentDescription = description },
+        modifier = modifier.semantics(mergeDescendants = true) { contentDescription = description },
         shape = RoundedCornerShape(10.dp),
         color = MaterialTheme.colorScheme.surface.copy(alpha = 0.96f),
         shadowElevation = 2.dp,
